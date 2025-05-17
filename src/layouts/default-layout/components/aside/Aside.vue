@@ -18,7 +18,7 @@
         <img
           alt="Logo"
           :src="getAssetPath('./logo.webp')"
-          class="w-60px logo"
+          class="w-60px logo bg-white rounded p-4"
         />
       </router-link>
       <!--end::Logo-->

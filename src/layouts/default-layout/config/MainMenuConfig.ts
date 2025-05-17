@@ -42,7 +42,7 @@ const MainMenuConfig: Array<MenuItem> = [
     ],
   },
   {
-    sectionTitle: "capacities",
+    sectionTitle: "thickness",
     route: "/capacities",
     keenthemesIcon: "abstract-43",
     bootstrapIcon: "abstract-43",

@@ -48,6 +48,19 @@
                 />
               </el-form-item>
             </div>
+
+            <div class="w-full mb-5">
+              <label class="form-label fs-6 fw-bold text-gray-900">{{
+                $t(`tip.${lang.code}`)
+              }}</label>
+              <el-form-item :prop="`tips.${lang.code}`">
+                <el-input
+                  class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
+                  v-model="formData.tips[lang.code]"
+                  autocomplete="off"
+                />
+              </el-form-item>
+            </div>
           </div>
         </div>
         <!-- Number of Washes -->
@@ -268,6 +281,7 @@ const router = useRouter();
 
 const formData = ref({
   names: {},
+  tips: {},
   washes_count: 1,
   image: [],
   existing_image: "",
@@ -658,6 +672,9 @@ const onSubmit = () => {
       const payload = new FormData();
       languages.forEach((lang) => {
         payload.append("name[]", formData.value.names[lang.code]);
+      });
+      languages.forEach((lang) => {
+        payload.append("tip[]", formData.value.tips[lang.code]);
       });
       payload.append("washes_count", formData.value.washes_count);
       payload.append("category_id", formData.value.category_id);
