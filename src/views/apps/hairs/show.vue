@@ -15,7 +15,7 @@
           v-model="search"
           @input="debouncedSearch"
           class="form-control form-control-solid w-250px ps-15"
-          :placeholder="$t('search')"
+          :placeholder="$t('searchHairTypes')"
         />
       </div>
 
@@ -26,7 +26,10 @@
           class="d-flex justify-content-end"
           data-kt-customer-table-toolbar="base"
         >
-          <router-link :to="{ name: 'apps-hairs-add' }" class="btn btn-primary">
+          <router-link
+            :to="{ name: 'apps-hairtypes-add' }"
+            class="btn btn-primary"
+          >
             <KTIcon icon-name="plus" icon-class="fs-2" />
             {{ $t("add") }}
           </router-link>
@@ -43,7 +46,7 @@
           <button
             type="button"
             class="btn btn-danger"
-            @click="deleteSelectedPublishers"
+            @click="deleteSelectedHairTypes"
           >
             {{ $t("deleteSelected") }}
           </button>
@@ -66,16 +69,37 @@
         :totalPages="Number(dataVal)"
         @page-change="fetching"
       >
-        <!-- Username Column -->
-        <template v-slot:name="{ row: publisher }">{{
-          publisher.name
+        <!-- Name Column -->
+        <template v-slot:name="{ row: hairType }">{{ hairType.name }}</template>
+
+        <!-- Category Column -->
+        <template v-slot:category="{ row: hairType }">{{
+          hairType.category?.name || "-"
         }}</template>
 
-        <template v-slot:sport="{ row: publisher }">{{
-          publisher.sport.name
+        <!-- Capacity Column -->
+        <template v-slot:capacity="{ row: hairType }">{{
+          hairType.capacity?.name || "-"
         }}</template>
+
+        <!-- Washes Count Column -->
+        <template v-slot:washes_count="{ row: hairType }">{{
+          hairType.washes_count
+        }}</template>
+
+        <!-- Image Column -->
+        <template v-slot:image="{ row: hairType }">
+          <img
+            v-if="hairType.image"
+            :src="hairType.image"
+            alt="Hair Type Image"
+            class="w-10 h-10 object-cover rounded"
+          />
+          <span v-else>-</span>
+        </template>
+
         <!-- Actions Column -->
-        <template v-slot:actions="{ row: publisher }">
+        <template v-slot:actions="{ row: hairType }">
           <a
             href="#"
             class="btn btn-sm btn-light btn-active-light-primary"
@@ -92,18 +116,16 @@
             <div class="menu-item px-3">
               <router-link
                 class="menu-link px-3 w-full"
-                :to="`/apps/positions/update/${publisher.id}`"
+                :to="`/apps/hairtypes/update/${hairType.id}`"
               >
                 {{ $t("edit") }}
               </router-link>
             </div>
 
             <div class="menu-item px-3">
-              <a
-                @click="deletePublisher(publisher.id)"
-                class="menu-link px-3"
-                >{{ $t("delete") }}</a
-              >
+              <a @click="deleteHairType(hairType.id)" class="menu-link px-3">{{
+                $t("delete")
+              }}</a>
             </div>
           </div>
         </template>
@@ -113,14 +135,12 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, computed } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { Dropdown } from "bootstrap";
 import { useI18n } from "vue-i18n";
-import { useFetch } from "@vueuse/core";
 import debounce from "lodash.debounce";
 import Swal from "sweetalert2";
 import Datatable from "@/components/kt-datatable/KTDataTableV2.vue";
-import Stars from "@/components/StarsWithoutText.vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
@@ -128,7 +148,7 @@ const load = ref(false);
 const selectedIds = ref([]);
 const search = ref("");
 const tableData = ref([]);
-const initPublishers = ref([]);
+const initHairTypes = ref([]);
 const { locale } = useI18n();
 const dataVal = ref();
 const initaialdataVal = ref();
@@ -146,12 +166,29 @@ const tableHeader = ref([
     columnWidth: 175,
   },
   {
-    columnName: "sport",
-    columnLabel: "sport",
+    columnName: "category",
+    columnLabel: "category",
     sortEnabled: false,
     columnWidth: 175,
   },
-
+  {
+    columnName: "capacity",
+    columnLabel: "capacity",
+    sortEnabled: false,
+    columnWidth: 175,
+  },
+  {
+    columnName: "washes_count",
+    columnLabel: "number_of_washes",
+    sortEnabled: true,
+    columnWidth: 150,
+  },
+  {
+    columnName: "image",
+    columnLabel: "image",
+    sortEnabled: false,
+    columnWidth: 100,
+  },
   {
     columnName: "actions",
     columnLabel: "actions",
@@ -176,22 +213,22 @@ const debouncedSearch = debounce(() => {
   fetching(1); // Reset to first page when searching
 }, 500);
 
-// Fetch publishers with pagination, search, and sorting
+// Fetch hair types with pagination, search, and sorting
 const fetching = async (page = 1) => {
   try {
     load.value = true;
 
     // Build the API URL with query parameters
-    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/positions?page=${page}`;
+    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes?page=${page}`;
 
     // Add search parameter if search term exists
     if (search.value.length > 2) {
-      url += `&name=${encodeURIComponent(search.value.toLowerCase())}`;
+      url += `&search=${encodeURIComponent(search.value.toLowerCase())}`;
     }
 
     // Add sorting parameters if sort is active
     if (sortField.value && sortOrder.value) {
-      url += `&ordertype=${sortField.value}&order=${sortOrder.value}`;
+      url += `&sort_by=${sortField.value}&sort_order=${sortOrder.value}`;
     }
 
     const response = await fetch(url, {
@@ -209,12 +246,12 @@ const fetching = async (page = 1) => {
         localStorage.removeItem("authToken");
         router.replace("/");
       }
-      throw new Error(errorData.message || "Failed to fetch positions");
+      throw new Error(errorData.message || "Failed to fetch hair types");
     }
 
     const data = await response.json();
     tableData.value = [...data.data.data];
-    initPublishers.value = [...tableData.value];
+    initHairTypes.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;
 
@@ -224,7 +261,7 @@ const fetching = async (page = 1) => {
     console.error("Error fetching data:", error);
     Swal.fire({
       title: "Error!",
-      text: error.message || "Failed to fetch positions",
+      text: error.message || "Failed to fetch hair types",
       icon: "error",
       confirmButtonText: "OK",
       customClass: { confirmButton: "btn btn-primary" },
@@ -232,11 +269,11 @@ const fetching = async (page = 1) => {
   }
 };
 
-// Delete a single publisher
-const deletePublisher = async (id) => {
+// Delete a single hair type
+const deleteHairType = async (id) => {
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: "You are about to delete this positions.",
+    text: "You are about to delete this hair type.",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete it!",
@@ -250,7 +287,7 @@ const deletePublisher = async (id) => {
   if (confirmResult.isConfirmed) {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/positions/${id}`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -261,7 +298,7 @@ const deletePublisher = async (id) => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to delete positions");
+        throw new Error(errorData.message || "Failed to delete hair type");
       }
 
       // Refresh the table after deletion
@@ -269,16 +306,16 @@ const deletePublisher = async (id) => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The positions has been deleted successfully.",
+        text: "The hair type has been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting positions:", error);
+      console.error("Error deleting hair type:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete the positions",
+        text: error.message || "Failed to delete the hair type",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },
@@ -287,13 +324,13 @@ const deletePublisher = async (id) => {
   }
 };
 
-// Delete multiple publishers
-const deleteSelectedPublishers = async () => {
+// Delete multiple hair types
+const deleteSelectedHairTypes = async () => {
   if (!selectedIds.value.length) return;
 
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: `You are about to delete ${selectedIds.value.length} positions.`,
+    text: `You are about to delete ${selectedIds.value.length} hair types.`,
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete them!",
@@ -306,9 +343,9 @@ const deleteSelectedPublishers = async () => {
 
   if (confirmResult.isConfirmed) {
     try {
-      // Delete all selected publishers in parallel
+      // Delete all selected hair types in parallel
       const deletePromises = selectedIds.value.map((id) =>
-        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/positions/${id}`, {
+        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes/${id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -323,7 +360,7 @@ const deleteSelectedPublishers = async () => {
       if (failedDeletions.length > 0) {
         const errorData = await failedDeletions[0].json();
         throw new Error(
-          errorData.message || "Failed to delete some positions.",
+          errorData.message || "Failed to delete some hair types.",
         );
       }
 
@@ -335,16 +372,16 @@ const deleteSelectedPublishers = async () => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The selected positions have been deleted successfully.",
+        text: "The selected hair types have been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting selected positions:", error);
+      console.error("Error deleting selected hair types:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete some positions",
+        text: error.message || "Failed to delete some hair types",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },

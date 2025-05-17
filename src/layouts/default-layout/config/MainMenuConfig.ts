@@ -7,59 +7,6 @@ const MainMenuConfig: Array<MenuItem> = [
     keenthemesIcon: "abstract-31",
     bootstrapIcon: "abstract-31",
   },
-  // {
-  //   sectionTitle: "apps",
-  //   route: "/apps",
-  //   keenthemesIcon: "abstract-30",
-  //   bootstrapIcon: "abstract-30",
-  //   pages: [
-  //     {
-  //       sectionTitle: "sports",
-  //       route: "/sports",
-  //       keenthemesIcon: "abstract-29",
-  //       bootstrapIcon: "abstract-29",
-  //       sub: [
-  //         {
-  //           heading: "sports",
-  //           route: "/apps/sports/all",
-  //         },
-  //         {
-  //           heading: "addSports",
-  //           route: "/apps/sports/addSports",
-  //         },
-  //       ],
-  //     },
-
-  //     {
-  //       sectionTitle: "clubs",
-  //       route: "/clubs",
-  //       keenthemesIcon: "calendar-8",
-  //       bootstrapIcon: "bi-arrow-right",
-  //       sub: [
-  //         {
-  //           heading: "clubs",
-  //           route: "/apps/clubs/all",
-  //         },
-  //         {
-  //           heading: "add",
-  //           route: "/apps/clubs/add",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       sectionTitle: "reels",
-  //       route: "/reels",
-  //       keenthemesIcon: "message-text-2",
-  //       bootstrapIcon: "bi-arrow-right",
-  //       sub: [
-  //         {
-  //           heading: "reels",
-  //           route: "/reels/reels",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
 
   {
     sectionTitle: "tips",
@@ -77,6 +24,7 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
+  
   {
     sectionTitle: "categories",
     route: "/categories",
@@ -125,38 +73,23 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
-  // {
-  //   sectionTitle: "reports",
-  //   route: "/reports",
-  //   keenthemesIcon: "abstract-24",
-  //   bootstrapIcon: "abstract-24",
-  //   pages: [
-  //     {
-  //       sectionTitle: "reports",
-  //       route: "/reports",
-  //       keenthemesIcon: "abstract-24",
-  //       bootstrapIcon: "abstract-24",
-  //       sub: [
-  //         {
-  //           heading: "reports",
-  //           route: "/apps/reports/all",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       sectionTitle: "messages",
-  //       route: "/messages",
-  //       keenthemesIcon: "abstract-23",
-  //       bootstrapIcon: "abstract-23",
-  //       sub: [
-  //         {
-  //           heading: "messages",
-  //           route: "/apps/messages/all",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
+  {
+    sectionTitle: "hairtypes",
+    route: "/hairtypes",
+    keenthemesIcon: "abstract-31",
+    bootstrapIcon: "abstract-31",
+    pages: [
+      {
+        heading: "hairtypes",
+        route: "/apps/hairtypes/all",
+      },
+      {
+        heading: "addhairtypes",
+        route: "/apps/hairtypes/add",
+      },
+    ],
+  },
+
   {
     heading: "users",
     route: "/users/users",

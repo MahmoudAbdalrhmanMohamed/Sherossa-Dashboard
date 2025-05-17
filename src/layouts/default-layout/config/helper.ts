@@ -39,7 +39,7 @@ export const themeConfigValue = computed<"system" | "dark" | "light">(() => {
  * @returns {boolean}
  */
 export const displaySidebar = computed(() => {
-  return useConfigStore().getLayoutConfig("sidebar.display");
+  return false;
 });
 
 /**
@@ -143,7 +143,7 @@ export const loaderEnabled = computed(() => {
  * @returns {boolean}
  */
 export const contentWidthFluid = computed(() => {
-  return useConfigStore().getLayoutConfig("content.width") === "fluid";
+  return "fluid";
 });
 
 /**

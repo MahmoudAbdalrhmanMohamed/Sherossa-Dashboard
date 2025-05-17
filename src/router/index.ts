@@ -673,6 +673,34 @@ const routes: Array<RouteRecordRaw> = [
       },
 
       {
+        path: "/apps/hairtypes/add",
+        name: "apps-hairtypes-add",
+        component: () => import("@/views/apps/hairs/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "hairtypes", "add"],
+        },
+      },
+      {
+        path: "/apps/hairtypes/update/:id",
+        name: "apps-hairtypes-update",
+        component: () => import("@/views/apps/hairs/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "hairtypes", "update"],
+        },
+      },
+      {
+        path: "/apps/hairtypes/all",
+        name: "apps-hairtypes-all",
+        component: () => import("@/views/apps/hairs/show.vue"),
+        meta: {
+          pageTitle: "hairtypes",
+          breadcrumbs: ["Apps", "hairtypes"],
+        },
+      },
+
+      {
         path: "/apps/categories/add",
         name: "apps-categories-add",
         component: () => import("@/views/apps/positions/add.vue"),
