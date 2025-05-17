@@ -24,7 +24,7 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
-  
+
   {
     sectionTitle: "categories",
     route: "/categories",
@@ -76,8 +76,8 @@ const MainMenuConfig: Array<MenuItem> = [
   {
     sectionTitle: "hairtypes",
     route: "/hairtypes",
-    keenthemesIcon: "abstract-31",
-    bootstrapIcon: "abstract-31",
+    keenthemesIcon: "abstract-24",
+    bootstrapIcon: "abstract-24",
     pages: [
       {
         heading: "hairtypes",

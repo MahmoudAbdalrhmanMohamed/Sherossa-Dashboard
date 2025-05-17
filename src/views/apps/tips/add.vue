@@ -29,7 +29,7 @@
                 type="textarea"
                 :rows="5"
                 class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-                v-model="formData.description[lang.code]"
+                v-model="formData.descriptions[lang.code]"
                 autocomplete="off"
               />
             </el-form-item>
@@ -84,7 +84,10 @@ import { ref } from "vue";
 import Swal from "sweetalert2";
 import { useFetch } from "@vueuse/core";
 import { useRouter } from "vue-router";
-
+const languages = [
+  { lang: "arabic", code: "ar" },
+  { lang: "english", code: "en" },
+];
 const formRef = ref(null);
 const dialogImageUrl = ref(null);
 const dialogVisible = ref(null);

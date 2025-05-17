@@ -59,9 +59,9 @@
             >
               <el-option
                 v-for="sport in categories"
-                :key="sport.id"
-                :label="sport.name"
-                :value="sport.id"
+                :key="sport"
+                :label="sport"
+                :value="sport"
               />
             </el-select>
           </el-form-item>

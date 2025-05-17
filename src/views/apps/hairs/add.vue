@@ -24,19 +24,23 @@
             </el-upload>
           </el-form-item>
         </div>
-
-        <!-- Name -->
-        <div class="w-full mb-5">
-          <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("name")
-          }}</label>
-          <el-form-item prop="name">
-            <el-input
-              class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-              v-model="formData.name"
-              autocomplete="off"
-            />
-          </el-form-item>
+        <div
+          class="flex justify-center items-center gap-5 md:flex-row flex-col"
+        >
+          <div class="w-full" v-for="lang in languages" :key="lang.code">
+            <div class="w-full mb-5">
+              <label class="form-label fs-6 fw-bold text-gray-900">{{
+                $t(`name.${lang.code}`)
+              }}</label>
+              <el-form-item :prop="`names.${lang.code}`">
+                <el-input
+                  class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
+                  v-model="formData.names[lang.code]"
+                  autocomplete="off"
+                />
+              </el-form-item>
+            </div>
+          </div>
         </div>
 
         <!-- Number of Washes -->
@@ -243,9 +247,13 @@ import { ref, onMounted } from "vue";
 import Swal from "sweetalert2";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { useFetch } from "@vueuse/core";
 
-const { t } = useI18n();
-
+const { t, locale } = useI18n();
+const languages = [
+  { lang: "arabic", code: "ar" },
+  { lang: "english", code: "en" },
+];
 const formRef = ref(null);
 const dialogImageUrl = ref(null);
 const dialogVisible = ref(null);
@@ -254,7 +262,7 @@ const loading = ref(false);
 const router = useRouter();
 
 const formData = ref({
-  name: "",
+  names: {},
   washes_count: 1,
   image: [],
   category_id: "",
@@ -266,10 +274,17 @@ const formData = ref({
 });
 
 const rules = ref({
-  name: [
-    { required: true, message: "Name is required", trigger: "blur" },
-    { min: 3, message: "Name must be at least 3 characters", trigger: "blur" },
-  ],
+  names: Object.fromEntries(
+    languages.map(({ code }) => [
+      code,
+      {
+        required: true,
+        message: `${code} Name is required`,
+        min: 4,
+        trigger: "blur",
+      },
+    ]),
+  ),
   washes_count: [
     {
       required: true,
@@ -639,7 +654,10 @@ const onSubmit = () => {
 
     try {
       const payload = new FormData();
-      payload.append("name", formData.value.name);
+
+      languages.forEach((lang) => {
+        payload.append("name[]", formData.value.names[lang.code]);
+      });
       payload.append("washes_count", formData.value.washes_count);
       payload.append("category_id", formData.value.category_id);
       payload.append("capacity_id", formData.value.capacity_id);
