@@ -15,7 +15,7 @@
           v-model="search"
           @input="debouncedSearch"
           class="form-control form-control-solid w-250px ps-15"
-          :placeholder="$t('searchSports')"
+          :placeholder="$t('searchCategories')"
         />
       </div>
 
@@ -27,7 +27,7 @@
           data-kt-customer-table-toolbar="base"
         >
           <router-link
-            :to="{ name: 'apps-positions-add' }"
+            :to="{ name: 'apps-categories-add' }"
             class="btn btn-primary"
           >
             <KTIcon icon-name="plus" icon-class="fs-2" />
@@ -74,9 +74,6 @@
           publisher.name
         }}</template>
 
-        <template v-slot:sport="{ row: publisher }">{{
-          publisher.sport.name
-        }}</template>
         <!-- Actions Column -->
         <template v-slot:actions="{ row: publisher }">
           <a
@@ -95,7 +92,7 @@
             <div class="menu-item px-3">
               <router-link
                 class="menu-link px-3 w-full"
-                :to="`/apps/positions/update/${publisher.id}`"
+                :to="`/apps/categories/update/${publisher.id}`"
               >
                 {{ $t("edit") }}
               </router-link>
@@ -148,12 +145,6 @@ const tableHeader = ref([
     sortEnabled: true,
     columnWidth: 175,
   },
-  {
-    columnName: "sport",
-    columnLabel: "sport",
-    sortEnabled: false,
-    columnWidth: 175,
-  },
 
   {
     columnName: "actions",
@@ -185,7 +176,7 @@ const fetching = async (page = 1) => {
     load.value = true;
 
     // Build the API URL with query parameters
-    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/positions?page=${page}`;
+    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/categories?page=${page}`;
 
     // Add search parameter if search term exists
     if (search.value.length > 2) {
@@ -212,7 +203,7 @@ const fetching = async (page = 1) => {
         localStorage.removeItem("authToken");
         router.replace("/");
       }
-      throw new Error(errorData.message || "Failed to fetch positions");
+      throw new Error(errorData.message || "Failed to fetch categories");
     }
 
     const data = await response.json();
@@ -227,7 +218,7 @@ const fetching = async (page = 1) => {
     console.error("Error fetching data:", error);
     Swal.fire({
       title: "Error!",
-      text: error.message || "Failed to fetch positions",
+      text: error.message || "Failed to fetch categories",
       icon: "error",
       confirmButtonText: "OK",
       customClass: { confirmButton: "btn btn-primary" },
@@ -239,7 +230,7 @@ const fetching = async (page = 1) => {
 const deletePublisher = async (id) => {
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: "You are about to delete this positions.",
+    text: "You are about to delete this categories.",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete it!",
@@ -253,7 +244,7 @@ const deletePublisher = async (id) => {
   if (confirmResult.isConfirmed) {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/positions/${id}`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/categories/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -264,7 +255,7 @@ const deletePublisher = async (id) => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to delete positions");
+        throw new Error(errorData.message || "Failed to delete categories");
       }
 
       // Refresh the table after deletion
@@ -272,16 +263,16 @@ const deletePublisher = async (id) => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The positions has been deleted successfully.",
+        text: "The categories has been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting positions:", error);
+      console.error("Error deleting categories:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete the positions",
+        text: error.message || "Failed to delete the categories",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },
@@ -296,7 +287,7 @@ const deleteSelectedPublishers = async () => {
 
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: `You are about to delete ${selectedIds.value.length} positions.`,
+    text: `You are about to delete ${selectedIds.value.length} categories.`,
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete them!",
@@ -311,7 +302,7 @@ const deleteSelectedPublishers = async () => {
     try {
       // Delete all selected publishers in parallel
       const deletePromises = selectedIds.value.map((id) =>
-        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/positions/${id}`, {
+        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/categories/${id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -326,7 +317,7 @@ const deleteSelectedPublishers = async () => {
       if (failedDeletions.length > 0) {
         const errorData = await failedDeletions[0].json();
         throw new Error(
-          errorData.message || "Failed to delete some positions.",
+          errorData.message || "Failed to delete some categories.",
         );
       }
 
@@ -338,16 +329,16 @@ const deleteSelectedPublishers = async () => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The selected positions have been deleted successfully.",
+        text: "The selected categories have been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting selected positions:", error);
+      console.error("Error deleting selected categories:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete some positions",
+        text: error.message || "Failed to delete some categories",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },

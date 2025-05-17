@@ -580,6 +580,71 @@ const routes: Array<RouteRecordRaw> = [
       },
 
       {
+        path: "/apps/tips/add",
+        name: "apps-tips-add",
+        component: () => import("@/views/apps/tips/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "tips", "add"],
+        },
+      },
+      {
+        path: "/apps/tips/update/:id",
+        name: "apps-tips-update",
+        component: () => import("@/views/apps/tips/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "tips", "update"],
+        },
+      },
+      {
+        path: "/apps/tips/all",
+        name: "apps-tips-all",
+        component: () => import("@/views/apps/tips/show.vue"),
+        meta: {
+          pageTitle: "tips",
+          breadcrumbs: ["Apps", "tips"],
+        },
+      },
+      {
+        path: "/apps/tips/:id",
+        name: "apps-tips-one",
+        component: () => import("@/views/apps/tips/one.vue"),
+        meta: {
+          pageTitle: "one",
+          breadcrumbs: ["Apps", "tips", "one"],
+        },
+      },
+
+      {
+        path: "/apps/shampoos/add",
+        name: "apps-shampoos-add",
+        component: () => import("@/views/apps/shampoos/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "shampoos", "add"],
+        },
+      },
+      {
+        path: "/apps/shampoos/update/:id",
+        name: "apps-shampoos-update",
+        component: () => import("@/views/apps/shampoos/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "shampoos", "update"],
+        },
+      },
+      {
+        path: "/apps/shampoos/all",
+        name: "apps-shampoos-all",
+        component: () => import("@/views/apps/shampoos/show.vue"),
+        meta: {
+          pageTitle: "shampoos",
+          breadcrumbs: ["Apps", "shampoos"],
+        },
+      },
+
+      {
         path: "/apps/sports/addSports",
         name: "apps-sports-add",
         component: () => import("@/views/apps/sports/add.vue"),
@@ -608,30 +673,58 @@ const routes: Array<RouteRecordRaw> = [
       },
 
       {
-        path: "/apps/positions/add",
-        name: "apps-positions-add",
+        path: "/apps/categories/add",
+        name: "apps-categories-add",
         component: () => import("@/views/apps/positions/add.vue"),
         meta: {
           pageTitle: "add",
-          breadcrumbs: ["Apps", "sports", "add"],
+          breadcrumbs: ["Apps", "categories", "add"],
         },
       },
       {
-        path: "/apps/positions/update/:id",
-        name: "apps-positions-update",
+        path: "/apps/categories/update/:id",
+        name: "apps-categories-update",
         component: () => import("@/views/apps/positions/update.vue"),
         meta: {
           pageTitle: "update",
-          breadcrumbs: ["Apps", "positions", "update"],
+          breadcrumbs: ["Apps", "categories", "update"],
         },
       },
       {
-        path: "/apps/positions/all",
-        name: "apps-positions-all",
+        path: "/apps/categories/all",
+        name: "apps-categories-all",
         component: () => import("@/views/apps/positions/show.vue"),
         meta: {
-          pageTitle: "positions",
-          breadcrumbs: ["Apps", "positions"],
+          pageTitle: "categories",
+          breadcrumbs: ["Apps", "categories"],
+        },
+      },
+
+      {
+        path: "/apps/capacities/add",
+        name: "apps-capacities-add",
+        component: () => import("@/views/apps/capacities/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "capacities", "add"],
+        },
+      },
+      {
+        path: "/apps/capacities/update/:id",
+        name: "apps-capacities-update",
+        component: () => import("@/views/apps/capacities/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "capacities", "update"],
+        },
+      },
+      {
+        path: "/apps/capacities/all",
+        name: "apps-capacities-all",
+        component: () => import("@/views/apps/capacities/show.vue"),
+        meta: {
+          pageTitle: "capacities",
+          breadcrumbs: ["Apps", "capacities"],
         },
       },
 
@@ -757,43 +850,43 @@ const router = createRouter({
   },
 });
 
-router.beforeEach((to, from, next) => {
-  document.title = `${to.meta.pageTitle} | ${import.meta.env.VITE_APP_NAME}`;
+// router.beforeEach((to, from, next) => {
+//   document.title = `${to.meta.pageTitle} | ${import.meta.env.VITE_APP_NAME}`;
 
-  const token = localStorage.getItem("authToken");
-  const role = localStorage.getItem("role");
+//   const token = localStorage.getItem("authToken");
+//   const role = localStorage.getItem("role");
 
-  const restrictedRoutes = new Set([
-    "apps-admins-add",
-    "apps-admins-all",
-    "apps-roles-all",
-    "apps-admins-addRole",
-    "apps-admins-updateRole",
-  ]);
+//   const restrictedRoutes = new Set([
+//     "apps-admins-add",
+//     "apps-admins-all",
+//     "apps-roles-all",
+//     "apps-admins-addRole",
+//     "apps-admins-updateRole",
+//   ]);
 
-  if (token) {
-    // Prevent authenticated users from visiting the sign-in page
-    if (to.name === "sign-in") {
-      return next({ name: "dashboard" });
-    }
+//   if (token) {
+//     // Prevent authenticated users from visiting the sign-in page
+//     if (to.name === "sign-in") {
+//       return next({ name: "dashboard" });
+//     }
 
-    // Ensure to.name is a valid string before checking against the set
-    if (
-      to.name &&
-      restrictedRoutes.has(to.name.toString()) &&
-      role !== "superadmin"
-    ) {
-      return next({ name: "dashboard" });
-    }
+//     // Ensure to.name is a valid string before checking against the set
+//     if (
+//       to.name &&
+//       restrictedRoutes.has(to.name.toString()) &&
+//       role !== "superadmin"
+//     ) {
+//       return next({ name: "dashboard" });
+//     }
 
-    return next(); // Proceed if no restrictions apply
-  } else {
-    // Avoid redirecting to sign-in if already there
-    if (to.name === "sign-in") {
-      return next();
-    }
-    return next({ name: "sign-in" }); // Redirect to sign-in for other routes
-  }
-});
+//     return next(); // Proceed if no restrictions apply
+//   } else {
+//     // Avoid redirecting to sign-in if already there
+//     if (to.name === "sign-in") {
+//       return next();
+//     }
+//     return next({ name: "sign-in" }); // Redirect to sign-in for other routes
+//   }
+// });
 
 export default router;

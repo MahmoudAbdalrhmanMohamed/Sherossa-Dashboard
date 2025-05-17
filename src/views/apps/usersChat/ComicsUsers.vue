@@ -53,25 +53,21 @@
         :loading="load"
       >
         <!-- Name Column -->
-        <template v-slot:username="{ row: user }">
-          {{ user.username }}
+        <template v-slot:name="{ row: user }">
+          {{ user.name }}
         </template>
         <!-- Email Column -->
         <template v-slot:phone="{ row: user }">
           {{ user.phone }}
         </template>
         <!-- Role Column -->
-        <template v-slot:birthday="{ row: user }">
-          {{ format(user.birthday, "dd-mm-yyyy") }}
+        <template v-slot:type_hair="{ row: user }">
+          <!-- {{ format(user.birthday, "dd-mm-yyyy") }} -->
+
+          {{ user.type_hair }}
         </template>
-        <template v-slot:current_team="{ row: user }">
-          {{ user?.current_team || $t("noData") }}
-        </template>
-        <template v-slot:position="{ row: user }">
-          {{ user.position?.name || $t("noData") }}
-        </template>
-        <template v-slot:sport="{ row: user }">
-          {{ user.position?.sport?.name || $t("noData") }}
+        <template v-slot:last_hair_wash="{ row: user }">
+          {{ format(user.last_hair_wash, "dd-mm-yyyy") }}
         </template>
 
         <!-- Actions Column -->
@@ -149,8 +145,8 @@ const sortOrder = ref(""); // 'asc' or 'desc'
 // Table headers configuration
 const tableHeader = ref([
   {
-    columnName: "username",
-    columnLabel: "username",
+    columnName: "name",
+    columnLabel: "name",
     sortEnabled: false,
     columnWidth: 135,
   },
@@ -161,29 +157,18 @@ const tableHeader = ref([
     columnWidth: 200,
   },
   {
-    columnName: "birthday",
-    columnLabel: "birthday",
+    columnName: "type_hair",
+    columnLabel: "type_hair",
     sortEnabled: true,
     columnWidth: 200,
   },
   {
-    columnName: "current_team",
-    columnLabel: "current_team",
+    columnName: "last_hair_wash",
+    columnLabel: "last_hair_wash",
     sortEnabled: true,
     columnWidth: 150,
   },
-  {
-    columnName: "position",
-    columnLabel: "position",
-    sortEnabled: false,
-    columnWidth: 150,
-  },
-  {
-    columnName: "sport",
-    columnLabel: "sport",
-    sortEnabled: false,
-    columnWidth: 150,
-  },
+
   {
     columnName: "Actions",
     columnLabel: "actions",

@@ -26,34 +26,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Status (Single Select) -->
-        <div class="fv-row mb-10">
-          <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("sport")
-          }}</label>
-          <el-form-item prop="sport_id">
-            <el-select
-              v-model="formData.sport_id"
-              placeholder="Select sport"
-              size="large"
-              class="form-control-solid"
-              tabindex="9"
-              name="sport"
-              filterable
-              remote
-              :remote-method="fetchingArtists"
-              @popup-scroll="fetchMore"
-            >
-              <el-option
-                v-for="sport in sports"
-                :key="sport.id"
-                :label="sport.name"
-                :value="sport.id"
-              />
-            </el-select>
-          </el-form-item>
-        </div>
       </div>
 
       <button
@@ -96,10 +68,6 @@ const dialogVisible = ref(null);
 const loading = ref(false);
 
 const router = useRouter();
-const statusOptions = [
-  { label: "false", value: "false" },
-  { label: "true", value: "true" },
-];
 
 const languages = [
   { lang: "arabic", code: "ar" },
@@ -108,7 +76,6 @@ const languages = [
 
 const formData = ref({
   names: {},
-  sport_id: "",
 });
 
 const rules = ref({
@@ -123,15 +90,12 @@ const rules = ref({
       },
     ]),
   ),
-
-  sport: [{ required: true, message: "status is required", trigger: "change" }],
 });
 
 const resetForm = () => {
   formRef.value?.resetFields();
   formData.value = {
     names: {},
-    sport_id: "",
   };
 };
 
@@ -145,14 +109,12 @@ const onSubmit = () => {
       // Create a new FormData object
       const payload = {
         name: { ar: "", en: "" },
-        sport_id: "",
       };
 
       // Add names and descriptions
       languages.forEach((lang) => {
         payload.name[lang.code] = formData.value.names[lang.code];
       });
-      payload.sport_id = formData.value.sport_id;
 
       const response = await fetch(
         `${import.meta.env.VITE_APP_API_URL_NEW}/positions`,
@@ -171,14 +133,14 @@ const onSubmit = () => {
 
       if (response.ok && data?.status) {
         Swal.fire({
-          text: "positions added successfully!",
+          text: "categories added successfully!",
           icon: "success",
           confirmButtonText: "OK",
         });
         resetForm();
-        router.push({ name: "apps-positions-all" });
+        router.push({ name: "apps-categories-all" });
       } else {
-        throw new Error(data.message || "Failed to add positions.");
+        throw new Error(data.message || "Failed to add categories.");
       }
     } catch (error) {
       loading.value = false;
@@ -189,70 +151,5 @@ const onSubmit = () => {
       });
     }
   });
-};
-
-const handleLogoChange = (file) => {
-  console.log("File uploaded:", file.name);
-  return true;
-};
-
-const handleRemove = (file) => {
-  console.log("File removed:", file.name);
-};
-
-const handlePreview = (uploadFile) => {
-  dialogImageUrl.value = uploadFile.url;
-  dialogVisible.value = true;
-};
-
-const sports = ref([]);
-const currentPage = ref(1);
-const totalPages = ref(1);
-const searchQuery = ref("");
-
-const fetchingArtists = async (search = "") => {
-  // Reset on new search
-  searchQuery.value = search;
-  currentPage.value = 1;
-
-  try {
-    const { data } = await useFetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/sports?search=${search}&page=${currentPage.value}`,
-      {
-        method: "GET",
-        headers: {
-          "X-Localization": locale.value,
-          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-        },
-      },
-    ).json();
-
-    sports.value = [...data.value.data.data];
-    totalPages.value = data.value.data.total_pages;
-  } catch (error) {
-    console.error("Error fetching sports:", error);
-  }
-};
-
-const fetchMore = async (event) => {
-  if (currentPage.value < totalPages.value) {
-    currentPage.value += 1;
-    try {
-      const { data } = await useFetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/sports?search=${searchQuery.value}&page=${currentPage.value}`,
-        {
-          method: "GET",
-          headers: {
-            "X-Localization": locale.value,
-            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-          },
-        },
-      ).json();
-
-      sports.value.push(...data.value.data.data);
-    } catch (error) {
-      console.error("Error fetching more sports:", error);
-    }
-  }
 };
 </script>

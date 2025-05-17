@@ -12,7 +12,7 @@
           v-model="search"
           @input="debouncedSearch"
           class="form-control form-control-solid w-250px ps-15"
-          :placeholder="$t('searchFollowers')"
+          :placeholder="$t('searchRoutine')"
         />
       </div>
       <!-- Toolbar -->
@@ -26,15 +26,7 @@
           v-else
           class="d-flex justify-content-end align-items-center"
           data-kt-customer-table-toolbar="selected"
-        >
-          <!-- <div class="fw-bold me-5">
-            <span class="me-2">{{ selectedIds.length }}</span>
-            {{ $t("selected") }}
-          </div>
-          <button type="button" class="btn btn-danger" @click="multiDelete">
-            {{ $t("removeSelected") }}
-          </button> -->
-        </div>
+        ></div>
       </div>
     </div>
 
@@ -51,39 +43,10 @@
         @page-change="fetchFollowers"
         :loading="load"
       >
-        <!-- Avatar Column -->
-        <template v-slot:avatar="{ row: follower }">
-          <div class="symbol symbol-50px symbol-circle">
-            <img
-              :src="follower?.image || '/media/avatars/blank.png'"
-              :alt="follower?.username"
-            />
-          </div>
-        </template>
-
         <!-- Name Column -->
-        <template v-slot:username="{ row: follower }">
+        <template v-slot:name="{ row: follower }">
           <span class="text-dark fw-bold d-block fs-6">{{
-            follower?.username || $t('noData')
-          }}</span>
-        </template>
-
-        <!-- Email Column -->
-        <template v-slot:phone="{ row: follower }">
-          <span class="text-muted fw-semibold d-block fs-7">{{
-            follower?.phone || $t('noData')
-          }}</span>
-        </template>
-        <template v-slot:email="{ row: follower }">
-          <span class="text-muted fw-semibold d-block fs-7">{{
-            follower?.email || $t('noData')
-          }}</span>
-        </template>
-
-        <!-- Join Date Column -->
-        <template v-slot:joinedDate="{ row: follower }">
-          <span class="text-muted fw-semibold d-block fs-7">{{
-            formatDate(follower?.created_at || Date.now()) || $t('noData')
+            follower?.name || $t("noData")
           }}</span>
         </template>
       </Datatable>
@@ -113,34 +76,10 @@ const initaialdataVal = ref();
 // Table headers
 const tableHeader = ref([
   {
-    columnName: "avatar",
-    columnLabel: "avatar",
+    columnName: "name",
+    columnLabel: "name",
     sortEnabled: false,
     columnWidth: 75,
-  },
-  {
-    columnName: "username",
-    columnLabel: "username",
-    sortEnabled: true,
-    columnWidth: 200,
-  },
-  {
-    columnName: "phone",
-    columnLabel: "phone",
-    sortEnabled: true,
-    columnWidth: 250,
-  },
-  {
-    columnName: "joined_at",
-    columnLabel: "joinedDate",
-    sortEnabled: true,
-    columnWidth: 150,
-  },
-  {
-    columnName: "email",
-    columnLabel: "email",
-    sortEnabled: true,
-    columnWidth: 100,
   },
 ]);
 
@@ -154,7 +93,7 @@ const debouncedSearch = debounce(async () => {
     load.value = true;
     const lowerSearch = search.value.toLowerCase();
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/followers?search=${lowerSearch}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routines?search=${lowerSearch}`,
       {
         method: "GET",
         headers: {
@@ -196,7 +135,7 @@ const fetchFollowers = async (page = 1) => {
     load.value = true;
 
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/followers?page=${page}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routines?page=${page}`,
       {
         method: "GET",
         headers: {

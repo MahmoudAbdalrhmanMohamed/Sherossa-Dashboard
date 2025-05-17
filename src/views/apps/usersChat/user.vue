@@ -24,7 +24,7 @@
               href="#"
               class="fs-3 text-gray-800 text-hover-primary fw-bold mb-1"
             >
-              {{ dataToShow.username }}
+              {{ dataToShow.name }}
             </a>
           </div>
           <!--end::Summary-->
@@ -59,34 +59,25 @@
                 {{ dataToShow?.phone || $t("noData") }}
               </div>
 
-              <div class="fw-bold mt-5">{{ $t("birthday") }}</div>
+              <div class="fw-bold mt-5">{{ $t("type_hair") }}</div>
               <div class="text-gray-600">
-                {{ dataToShow?.birthday || $t("noData") }}
+                {{ dataToShow?.type_hair || $t("noData") }}
               </div>
 
-              <div class="fw-bold mt-5">{{ $t("current_team") }}</div>
+              <div class="fw-bold mt-5">{{ $t("last_hair_wash") }}</div>
               <div class="text-gray-600">
-                {{ dataToShow?.current_team || $t("noData") }}
+                {{ dataToShow?.last_hair_wash || $t("noData") }}
               </div>
-              <div class="fw-bold mt-5">{{ $t("position") }}</div>
+              <div class="fw-bold mt-5">{{ $t("feed_back") }}</div>
               <div class="text-gray-600">
-                {{ dataToShow?.position?.name || $t("noData") }}
+                {{ dataToShow?.feed_back || $t("noData") }}
               </div>
-              <div class="fw-bold mt-5">{{ $t("sport") }}</div>
+              <div class="fw-bold mt-5">{{ $t("feed_back_des") }}</div>
               <div class="text-gray-600">
-                {{ dataToShow?.position?.sport?.name || $t("noData") }}
-              </div>
-              <div class="fw-bold mt-5">{{ $t("email") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.email || $t("noData") }}
+                {{ dataToShow?.feed_back_des || $t("noData") }}
               </div>
             </div>
           </div>
-          <!--end::Details content-->
-
-          <!--begin::Accept/Reject Buttons-->
-
-          <!--end::Accept/Reject Buttons-->
         </div>
         <!--end::Card body-->
       </div>

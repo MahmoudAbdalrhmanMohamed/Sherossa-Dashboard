@@ -195,7 +195,7 @@ const fetching = async (page = 1) => {
     load.value = true;
 
     // Build the API URL with query parameters
-    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/sports?page=${page}`;
+    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/tips?page=${page}`;
 
     // Add search parameter if search term exists
     if (search.value.length > 2) {
@@ -218,10 +218,10 @@ const fetching = async (page = 1) => {
     if (!response.ok) {
       const errorData = await response.json();
       console.error("Error response:", response.status, errorData);
-      if (response.status === 401) {
-        localStorage.removeItem("authToken");
-        router.replace("/");
-      }
+      // if (response.status === 401) {
+      //   localStorage.removeItem("authToken");
+      //   router.replace("/");
+      // }
       throw new Error(errorData.message || "Failed to fetch sports");
     }
 
