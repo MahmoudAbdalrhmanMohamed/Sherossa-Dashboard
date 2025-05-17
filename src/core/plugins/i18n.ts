@@ -2,6 +2,7 @@ import { createI18n } from "vue-i18n";
 
 const messages = {
   en: {
+    shampoos_oil_condtional_cream: "Shampoos, Oil, Conditioner, Cream",
     Send: "Send",
     searchConversations: "searchConversations",
     last_message: "last message",
@@ -687,6 +688,7 @@ const messages = {
   },
 
   ar: {
+    shampoos_oil_condtional_cream: "شامبو، زيوت، بلسم، كريم",
     Send: "إرسال",
     searchConversations: "بحث المحادثات",
     last_message: "آخر رسالة",

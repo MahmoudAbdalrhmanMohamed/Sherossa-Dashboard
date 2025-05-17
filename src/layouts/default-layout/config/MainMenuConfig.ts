@@ -110,7 +110,7 @@ const MainMenuConfig: Array<MenuItem> = [
     ],
   },
   {
-    sectionTitle: "shampoos",
+    sectionTitle: "shampoos_oil_condtional_cream",
     route: "/shampoos",
     keenthemesIcon: "abstract-31",
     bootstrapIcon: "abstract-31",
