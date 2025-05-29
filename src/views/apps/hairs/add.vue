@@ -100,12 +100,12 @@
         <!-- Capacities Select -->
         <div class="fv-row mb-10">
           <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("capacities")
+            $t("thickness")
           }}</label>
           <el-form-item prop="capacity_id">
             <el-select
               v-model="formData.capacity_id"
-              :placeholder="$t('select_capacity')"
+              :placeholder="$t('select')"
               size="large"
               class="w-full"
               filterable

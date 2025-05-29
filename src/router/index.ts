@@ -617,12 +617,40 @@ const routes: Array<RouteRecordRaw> = [
       },
 
       {
+        path: "/apps/campanies/add",
+        name: "apps-campanies-add",
+        component: () => import("@/views/apps/campanies/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "campanies", "add"],
+        },
+      },
+      {
+        path: "/apps/campanies/update/:id",
+        name: "apps-campanies-update",
+        component: () => import("@/views/apps/campanies/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "campanies", "update"],
+        },
+      },
+      {
+        path: "/apps/campanies/all",
+        name: "apps-campanies-all",
+        component: () => import("@/views/apps/campanies/show.vue"),
+        meta: {
+          pageTitle: "campanies",
+          breadcrumbs: ["Apps", "campanies"],
+        },
+      },
+
+      {
         path: "/apps/shampoos/add",
         name: "apps-shampoos-add",
         component: () => import("@/views/apps/shampoos/add.vue"),
         meta: {
           pageTitle: "add",
-          breadcrumbs: ["Apps", "shampoos", "add"],
+          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream", "add"],
         },
       },
       {
@@ -631,7 +659,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/apps/shampoos/update.vue"),
         meta: {
           pageTitle: "update",
-          breadcrumbs: ["Apps", "shampoos", "update"],
+          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream", "update"],
         },
       },
       {
@@ -639,8 +667,8 @@ const routes: Array<RouteRecordRaw> = [
         name: "apps-shampoos-all",
         component: () => import("@/views/apps/shampoos/show.vue"),
         meta: {
-          pageTitle: "shampoos",
-          breadcrumbs: ["Apps", "shampoos"],
+          pageTitle: "shampoos_oil_condtional_cream",
+          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream"],
         },
       },
 
@@ -734,7 +762,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/apps/capacities/add.vue"),
         meta: {
           pageTitle: "add",
-          breadcrumbs: ["Apps", "capacities", "add"],
+          breadcrumbs: ["Apps", "thickness", "add"],
         },
       },
       {
@@ -743,7 +771,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/apps/capacities/update.vue"),
         meta: {
           pageTitle: "update",
-          breadcrumbs: ["Apps", "capacities", "update"],
+          breadcrumbs: ["Apps", "thickness", "update"],
         },
       },
       {
@@ -751,8 +779,8 @@ const routes: Array<RouteRecordRaw> = [
         name: "apps-capacities-all",
         component: () => import("@/views/apps/capacities/show.vue"),
         meta: {
-          pageTitle: "capacities",
-          breadcrumbs: ["Apps", "capacities"],
+          pageTitle: "thickness",
+          breadcrumbs: ["Apps", "thickness"],
         },
       },
 
@@ -878,43 +906,43 @@ const router = createRouter({
   },
 });
 
-// router.beforeEach((to, from, next) => {
-//   document.title = `${to.meta.pageTitle} | ${import.meta.env.VITE_APP_NAME}`;
+router.beforeEach((to, from, next) => {
+  document.title = `${to.meta.pageTitle} | ${import.meta.env.VITE_APP_NAME}`;
 
-//   const token = localStorage.getItem("authToken");
-//   const role = localStorage.getItem("role");
+  const token = localStorage.getItem("authToken");
+  const role = localStorage.getItem("role");
 
-//   const restrictedRoutes = new Set([
-//     "apps-admins-add",
-//     "apps-admins-all",
-//     "apps-roles-all",
-//     "apps-admins-addRole",
-//     "apps-admins-updateRole",
-//   ]);
+  const restrictedRoutes = new Set([
+    "apps-admins-add",
+    "apps-admins-all",
+    "apps-roles-all",
+    "apps-admins-addRole",
+    "apps-admins-updateRole",
+  ]);
 
-//   if (token) {
-//     // Prevent authenticated users from visiting the sign-in page
-//     if (to.name === "sign-in") {
-//       return next({ name: "dashboard" });
-//     }
+  if (token) {
+    // Prevent authenticated users from visiting the sign-in page
+    if (to.name === "sign-in") {
+      return next({ name: "dashboard" });
+    }
 
-//     // Ensure to.name is a valid string before checking against the set
-//     if (
-//       to.name &&
-//       restrictedRoutes.has(to.name.toString()) &&
-//       role !== "superadmin"
-//     ) {
-//       return next({ name: "dashboard" });
-//     }
+    // Ensure to.name is a valid string before checking against the set
+    if (
+      to.name &&
+      restrictedRoutes.has(to.name.toString()) &&
+      role !== "superadmin"
+    ) {
+      return next({ name: "dashboard" });
+    }
 
-//     return next(); // Proceed if no restrictions apply
-//   } else {
-//     // Avoid redirecting to sign-in if already there
-//     if (to.name === "sign-in") {
-//       return next();
-//     }
-//     return next({ name: "sign-in" }); // Redirect to sign-in for other routes
-//   }
-// });
+    return next(); // Proceed if no restrictions apply
+  } else {
+    // Avoid redirecting to sign-in if already there
+    if (to.name === "sign-in") {
+      return next();
+    }
+    return next({ name: "sign-in" }); // Redirect to sign-in for other routes
+  }
+});
 
 export default router;

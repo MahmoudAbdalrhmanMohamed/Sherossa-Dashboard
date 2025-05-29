@@ -10,16 +10,16 @@
         <div
           class="mb-10 flex flex-col items-center justify-center md:flex-row gap-4"
         >
-          <div class="w-full" v-for="lang in languages" :key="lang.code">
+          <div class="w-full">
             <!-- Name -->
             <div class="w-full mb-5">
               <label class="form-label fs-6 fw-bold text-gray-900">{{
-                $t(`name.${lang.code}`)
+                $t(`name`)
               }}</label>
-              <el-form-item :prop="`names.${lang.code}`">
+              <el-form-item :prop="`name`">
                 <el-input
                   class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-                  v-model="formData.names[lang.code]"
+                  v-model="formData.name"
                   autocomplete="off"
                 />
               </el-form-item>
@@ -74,27 +74,24 @@ const languages = [
 ];
 
 const formData = ref({
-  names: {},
+  name: "",
 });
 
 const rules = ref({
-  names: Object.fromEntries(
-    languages.map(({ code }) => [
-      code,
-      {
-        required: true,
-        message: `${code} Name is required`,
-        min: 4,
-        trigger: "blur",
-      },
-    ]),
-  ),
+  name: [
+    {
+      required: true,
+      message: `Name is required`,
+      min: 4,
+      trigger: "blur",
+    },
+  ],
 });
 
 const resetForm = () => {
   formRef.value?.resetFields();
   formData.value = {
-    names: {},
+    name: "",
   };
 };
 
@@ -105,16 +102,6 @@ const onSubmit = () => {
     loading.value = true;
 
     try {
-      // Create a new FormData object
-      const payload = {
-        name: { ar: "", en: "" },
-      };
-
-      // Add names and descriptions
-      languages.forEach((lang) => {
-        payload.name[lang.code] = formData.value.names[lang.code];
-      });
-
       const response = await fetch(
         `${import.meta.env.VITE_APP_API_URL_NEW}/categories/${route.params.id}`,
         {
@@ -123,7 +110,7 @@ const onSubmit = () => {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ name: formData.value.name }),
         },
       );
 
@@ -168,7 +155,7 @@ const fetchPublisherData = async () => {
 
     if (response.ok) {
       const publisherData = data.data;
-      formData.value.names = { ...publisherData.name };
+      formData.value.name = publisherData.name;
       loading.value = false;
     } else {
       throw new Error("Failed to fetch categories data.");

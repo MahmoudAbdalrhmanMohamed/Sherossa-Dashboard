@@ -6,8 +6,12 @@
       :rules="rules"
       @submit.prevent="onSubmit"
     >
-      <div class="modal-body py-10">
-        <div class="w-full" v-for="lang in languages" :key="lang.code">
+      <div class="modal-body">
+        <div
+          class="w-full mb-16 border rounded-lg p-4"
+          v-for="lang in languages"
+          :key="lang.code"
+        >
           <div class="w-full mb-5">
             <label class="form-label fs-6 fw-bold text-gray-900">{{
               $t(`name.${lang.code}`)
@@ -25,16 +29,43 @@
               $t(`description.${lang.code}`)
             }}</label>
             <el-form-item :prop="`descriptions.${lang.code}`">
-              <el-input
-                type="textarea"
-                :rows="5"
-                class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-                v-model="formData.descriptions[lang.code]"
-                autocomplete="off"
-              />
+              <div class="flex w-full flex-col">
+                <EditorComponent v-model="formData.descriptions[lang.code]" />
+                <small class="block text-gray-500">
+                  {{ formData.descriptions[lang.code]?.length || 0 }}/200
+                  characters
+                </small>
+              </div>
+            </el-form-item>
+          </div>
+          <div class="w-full mb-5">
+            <label class="form-label fs-6 fw-bold text-gray-900">{{
+              $t(`short_descriptions.${lang.code}`)
+            }}</label>
+            <el-form-item :prop="`short_descriptions.${lang.code}`">
+              <div class="flex w-full flex-col">
+                <EditorComponent
+                  v-model="formData.short_descriptions[lang.code]"
+                />
+                <small class="block text-gray-500">
+                  {{ formData.short_descriptions[lang.code]?.length || 0 }}/200
+                  characters
+                </small>
+              </div>
             </el-form-item>
           </div>
         </div>
+
+        <!-- <label class="form-label fs-6 fw-bold text-gray-900">{{
+          $t(`link`)
+        }}</label>
+        <el-form-item :prop="`link`">
+          <el-input
+            class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
+            v-model="formData.link"
+            autocomplete="off"
+          />
+        </el-form-item> -->
 
         <div class="fv-row mb-10">
           <label class="form-label fs-6 fw-bold text-gray-900">{{
@@ -98,7 +129,9 @@ const router = useRouter();
 const formData = ref({
   names: {},
   descriptions: {},
+  short_descriptions: {},
   image_file: [],
+  link: "",
 });
 
 const rules = ref({
@@ -118,12 +151,24 @@ const rules = ref({
       code,
       {
         required: true,
-        message: `${code} Name is required`,
+        message: `${code} description is required`,
         min: 4,
         trigger: "blur",
       },
     ]),
   ),
+  short_descriptions: Object.fromEntries(
+    languages.map(({ code }) => [
+      code,
+      {
+        required: true,
+        message: `${code} short description is required`,
+        min: 4,
+        trigger: "blur",
+      },
+    ]),
+  ),
+
   image_file: [
     { required: true, message: "image_file is required", trigger: "change" },
   ],
@@ -134,7 +179,9 @@ const resetForm = () => {
   formData.value = {
     names: {},
     descriptions: {},
+    short_descriptions: {},
     image_file: [],
+    link: "",
   };
 };
 
@@ -148,11 +195,17 @@ const onSubmit = () => {
       const payload = new FormData();
       // Add names and descriptions
       languages.forEach((lang) => {
-        payload.append("name[]", formData.value.names[lang.code]);
+        payload.append(`title[${lang.code}]`, formData.value.names[lang.code]);
+        payload.append(
+          `description[${lang.code}]`,
+          formData.value.descriptions[lang.code],
+        );
+        payload.append(
+          `short_description[${lang.code}]`,
+          formData.value.short_descriptions[lang.code],
+        );
       });
-      languages.forEach((lang) => {
-        payload.append("description[]", formData.value.descriptions[lang.code]);
-      });
+
       payload.append("image_file", formData.value.image_file[0].raw);
 
       const response = await fetch(

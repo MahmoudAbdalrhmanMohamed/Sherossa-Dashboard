@@ -144,7 +144,7 @@ const fetchRoleData = async () => {
     Swal.fire({
       text: "Failed to fetch role data. Please try again.",
       icon: "error",
-      buttonsStyling: false,
+      buttonsStyling: true,
       confirmButtonText: "Ok",
     });
   }
@@ -204,7 +204,7 @@ const onSubmitRole = async (values) => {
     Swal.fire({
       text: error.message || "Something went wrong!",
       icon: "error",
-      buttonsStyling: false,
+      buttonsStyling: true,
       confirmButtonText: "Try again!",
     });
   } finally {

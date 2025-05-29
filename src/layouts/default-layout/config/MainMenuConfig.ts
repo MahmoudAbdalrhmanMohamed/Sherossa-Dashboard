@@ -26,6 +26,22 @@ const MainMenuConfig: Array<MenuItem> = [
   },
 
   {
+    sectionTitle: "campanies",
+    route: "/campanies",
+    keenthemesIcon: "abstract-12",
+    bootstrapIcon: "abstract-12",
+    pages: [
+      {
+        heading: "campanies",
+        route: "/apps/campanies/all",
+      },
+      {
+        heading: "addcampanies",
+        route: "/apps/campanies/add",
+      },
+    ],
+  },
+  {
     sectionTitle: "categories",
     route: "/categories",
     keenthemesIcon: "abstract-39",
@@ -48,11 +64,11 @@ const MainMenuConfig: Array<MenuItem> = [
     bootstrapIcon: "abstract-43",
     pages: [
       {
-        heading: "capacities",
+        heading: "thickness",
         route: "/apps/capacities/all",
       },
       {
-        heading: "addcapacities",
+        heading: "addthickness",
         route: "/apps/capacities/add",
       },
     ],
@@ -64,11 +80,11 @@ const MainMenuConfig: Array<MenuItem> = [
     bootstrapIcon: "abstract-31",
     pages: [
       {
-        heading: "shampoos",
+        heading: "shampoos_oil_condtional_cream",
         route: "/apps/shampoos/all",
       },
       {
-        heading: "addshampoos",
+        heading: "add_shampoos_oil_condtional_cream",
         route: "/apps/shampoos/add",
       },
     ],
@@ -102,37 +118,37 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
-  // {
-  //   sectionTitle: "admins",
-  //   route: "/admins",
-  //   keenthemesIcon: "abstract-17",
-  //   bootstrapIcon: "abstract-17",
-  //   pages: [
-  //     {
-  //       sectionTitle: "admins",
-  //       route: "/admins",
-  //       keenthemesIcon: "abstract-16",
-  //       sub: [
-  //         {
-  //           heading: "Admins",
-  //           route: "/apps/admins/all",
-  //         },
-  //         {
-  //           heading: "Roles",
-  //           route: "/apps/roles/all",
-  //         },
-  //         {
-  //           heading: "addAdmins",
-  //           route: "/apps/admins/addAdmins",
-  //         },
-  //         {
-  //           heading: "addRole",
-  //           route: "/apps/admins/addRole",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
+  {
+    sectionTitle: "admins",
+    route: "/admins",
+    keenthemesIcon: "abstract-17",
+    bootstrapIcon: "abstract-17",
+    pages: [
+      {
+        sectionTitle: "admins",
+        route: "/admins",
+        keenthemesIcon: "abstract-16",
+        sub: [
+          {
+            heading: "Admins",
+            route: "/apps/admins/all",
+          },
+          {
+            heading: "Roles",
+            route: "/apps/roles/all",
+          },
+          {
+            heading: "addAdmins",
+            route: "/apps/admins/addAdmins",
+          },
+          {
+            heading: "addRole",
+            route: "/apps/admins/addRole",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export default MainMenuConfig;

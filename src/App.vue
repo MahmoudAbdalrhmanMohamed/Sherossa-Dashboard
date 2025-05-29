@@ -76,4 +76,13 @@ export default defineComponent({
     padding-right: 0px !important;
   }
 }
+.ql-container {
+  min-height: 350px;
+}
+.el-upload-list__item + .el-upload--picture-card {
+  display: none !important;
+}
+.el-upload-list__item + .el-upload--demo {
+  display: none !important;
+}
 </style>

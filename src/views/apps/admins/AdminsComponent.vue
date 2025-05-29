@@ -168,8 +168,8 @@ const fetching = async (page = 1) => {
         },
       },
     ).json();
-    tableData.value = [...data.value.data.data];
-    initCustomers.value = [...data.value.data.data];
+    tableData.value = [...data.value.data.admins];
+    initCustomers.value = [...data.value.data.admins];
     dataVal.value = data.value.data.meta.total;
     load.value = false;
   } catch (error) {

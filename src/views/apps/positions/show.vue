@@ -207,7 +207,7 @@ const fetching = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.categories];
     initPublishers.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;

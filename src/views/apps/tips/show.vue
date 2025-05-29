@@ -53,8 +53,6 @@
 
     <!-- Table -->
     <div class="card-body pt-0">
-      <ListsWidget2 widget-classes="card-xl-stretch mb-xl-8"></ListsWidget2>
-
       <Datatable
         @on-sort="sort"
         @on-items-select="onItemSelect"
@@ -69,13 +67,10 @@
         @page-change="fetching"
       >
         <!-- Username Column -->
-        <template v-slot:name="{ row: publisher }">{{
-          publisher.name
+        <template v-slot:title="{ row: publisher }">{{
+          publisher.title
         }}</template>
 
-        <template v-slot:email="{ row: publisher }">{{
-          publisher.email
-        }}</template>
         <!-- Year Column -->
         <template v-slot:image="{ row: publisher }">
           <img
@@ -88,10 +83,7 @@
             class="w-40 h-40 rounded-full"
           />
         </template>
-        <template v-slot:verified_is="{ row: publisher }">{{
-          publisher.verified_is ? $t("true") : $t("false")
-        }}</template>
-        <!-- Actions Column -->
+
         <template v-slot:actions="{ row: publisher }">
           <a
             href="#"
@@ -170,8 +162,8 @@ const tableHeader = ref([
     columnWidth: 175,
   },
   {
-    columnName: "name",
-    columnLabel: "name",
+    columnName: "title",
+    columnLabel: "title",
     sortEnabled: true,
     columnWidth: 175,
   },
@@ -237,7 +229,7 @@ const fetching = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.tips];
     initPublishers.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;

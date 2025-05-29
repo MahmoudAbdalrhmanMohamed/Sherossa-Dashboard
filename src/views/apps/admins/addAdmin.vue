@@ -308,7 +308,7 @@ const fetchRoles = async () => {
         },
       },
     ).json();
-    roles.value.push(...data.value.data.data);
+    roles.value.push(...data.value.data.roles);
 
     looped.value = data.value.data.meta.total_pages;
     current_page.value = data.value.data.meta.current_page;

@@ -44,13 +44,13 @@
         <!-- Status (Single Select) -->
         <div class="fv-row mb-10">
           <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("select as it shampp or oil or cream or condtional")
+            $t("select as it shampoo or oil or cream or conditioner")
           }}</label>
           <el-form-item prop="categories">
             <el-select
               v-model="formData.categories"
               :placeholder="
-                $t('select as it shampp or oil or cream or condtional')
+                $t('select as it shampoo or oil or cream or conditioner')
               "
               size="large"
               class="form-control-solid"
@@ -118,7 +118,7 @@ import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 
 const { locale, t } = useI18n();
-const categories = ref([t("shampoo"), t("cream"), t("oil"), t("conditional")]);
+const categories = ref([t("shampoo"), t("cream"), t("oil"), t("conditioner")]);
 
 const formRef = ref(null);
 const dialogImageUrl = ref(null);
