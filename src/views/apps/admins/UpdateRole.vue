@@ -198,7 +198,7 @@ const onSubmitRole = async (values) => {
         router.replace({ name: "apps-roles-all" });
       });
     } else {
-      throw new Error(data.message || "Failed to update role.");
+      throw new Error(data.value.message || "Failed to update role.");
     }
   } catch (error) {
     Swal.fire({
