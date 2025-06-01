@@ -74,18 +74,23 @@
           publisher.name
         }}</template>
 
-        <template v-slot:categoriy="{ row: publisher }">{{
-          publisher.categoriy
+        <template v-slot:company_name="{ row: publisher }">{{
+          publisher.company.name
         }}</template>
+        <template v-slot:company_image="{ row: publisher }">
+          <img
+            :src="publisher.company.image || '/media/clubs/default-club.png'"
+            :alt="publisher.company.name"
+            @error="publisher.company.image = '/media/clubs/default-club.png'"
+            class="w-40 h-40 rounded-full"
+        /></template>
+
         <template v-slot:image="{ row: publisher }">
           <img
             :src="publisher.image || '/media/clubs/default-club.png'"
             :alt="publisher.name"
-            @error="
-              console.log('test');
-              publisher.image = '/media/clubs/default-club.png';
-            "
-            class="w-40 h-40 rounded-full"
+            @error="publisher.image = '/media/clubs/default-club.png'"
+            class="h-40"
           />
         </template>
         <!-- Actions Column -->
@@ -109,6 +114,14 @@
                 :to="`/apps/shampoos/update/${publisher.id}`"
               >
                 {{ $t("edit") }}
+              </router-link>
+            </div>
+            <div class="menu-item px-3">
+              <router-link
+                class="menu-link px-3 w-full"
+                :to="`/apps/shampoos/${publisher.id}`"
+              >
+                {{ $t("view") }}
               </router-link>
             </div>
 
@@ -154,20 +167,26 @@ const sortOrder = ref(""); // 'asc' or 'desc'
 // Table header configuration
 const tableHeader = ref([
   {
+    columnName: "image",
+    columnLabel: "image",
+    sortEnabled: false,
+    columnWidth: 175,
+  },
+  {
     columnName: "name",
     columnLabel: "name",
     sortEnabled: true,
     columnWidth: 175,
   },
   {
-    columnName: "shampoos",
-    columnLabel: "shampoos",
-    sortEnabled: false,
+    columnName: "company_name",
+    columnLabel: "company_name",
+    sortEnabled: true,
     columnWidth: 175,
   },
   {
-    columnName: "image",
-    columnLabel: "image",
+    columnName: "company_image",
+    columnLabel: "company_image",
     sortEnabled: false,
     columnWidth: 175,
   },
@@ -202,7 +221,7 @@ const fetching = async (page = 1) => {
     load.value = true;
 
     // Build the API URL with query parameters
-    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/shampoos?page=${page}`;
+    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/products?page=${page}`;
 
     // Add search parameter if search term exists
     if (search.value.length > 2) {
@@ -233,7 +252,7 @@ const fetching = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.products];
     initPublishers.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;
@@ -270,7 +289,7 @@ const deletePublisher = async (id) => {
   if (confirmResult.isConfirmed) {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/shampoos/${id}`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/products/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -281,7 +300,7 @@ const deletePublisher = async (id) => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to delete shampoos");
+        throw new Error(errorData.message || "Failed to delete products");
       }
 
       // Refresh the table after deletion
@@ -289,16 +308,16 @@ const deletePublisher = async (id) => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The shampoos has been deleted successfully.",
+        text: "The products has been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting shampoos:", error);
+      console.error("Error deleting products:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete the shampoos",
+        text: error.message || "Failed to delete the products",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },
@@ -313,7 +332,7 @@ const deleteSelectedPublishers = async () => {
 
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: `You are about to delete ${selectedIds.value.length} shampoos.`,
+    text: `You are about to delete ${selectedIds.value.length} products.`,
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete them!",
@@ -328,7 +347,7 @@ const deleteSelectedPublishers = async () => {
     try {
       // Delete all selected publishers in parallel
       const deletePromises = selectedIds.value.map((id) =>
-        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/shampoos/${id}`, {
+        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/products/${id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
@@ -342,7 +361,7 @@ const deleteSelectedPublishers = async () => {
       const failedDeletions = responses.filter((response) => !response.ok);
       if (failedDeletions.length > 0) {
         const errorData = await failedDeletions[0].json();
-        throw new Error(errorData.message || "Failed to delete some shampoos.");
+        throw new Error(errorData.message || "Failed to delete some products.");
       }
 
       // Refresh the table after deletion
@@ -353,16 +372,16 @@ const deleteSelectedPublishers = async () => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The selected shampoos have been deleted successfully.",
+        text: "The selected products have been deleted successfully.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting selected shampoos:", error);
+      console.error("Error deleting selected products:", error);
       Swal.fire({
         title: "Error!",
-        text: error.message || "Failed to delete some shampoos",
+        text: error.message || "Failed to delete some products",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },

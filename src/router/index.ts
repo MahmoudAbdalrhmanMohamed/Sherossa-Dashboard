@@ -645,12 +645,21 @@ const routes: Array<RouteRecordRaw> = [
       },
 
       {
+        path: "/apps/shampoos/:id",
+        name: "apps-shampoos-one",
+        component: () => import("@/views/apps/shampoos/one.vue"),
+        meta: {
+          pageTitle: "one",
+          breadcrumbs: ["Apps", "shampoos_condtional", "one"],
+        },
+      },
+      {
         path: "/apps/shampoos/add",
         name: "apps-shampoos-add",
         component: () => import("@/views/apps/shampoos/add.vue"),
         meta: {
           pageTitle: "add",
-          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream", "add"],
+          breadcrumbs: ["Apps", "shampoos_condtional", "add"],
         },
       },
       {
@@ -659,7 +668,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/views/apps/shampoos/update.vue"),
         meta: {
           pageTitle: "update",
-          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream", "update"],
+          breadcrumbs: ["Apps", "shampoos_condtional", "update"],
         },
       },
       {
@@ -667,8 +676,45 @@ const routes: Array<RouteRecordRaw> = [
         name: "apps-shampoos-all",
         component: () => import("@/views/apps/shampoos/show.vue"),
         meta: {
-          pageTitle: "shampoos_oil_condtional_cream",
-          breadcrumbs: ["Apps", "shampoos_oil_condtional_cream"],
+          pageTitle: "shampoos_condtional",
+          breadcrumbs: ["Apps", "shampoos_condtional"],
+        },
+      },
+
+      {
+        path: "/apps/moisturizers/:id",
+        name: "apps-moisturizers-one",
+        component: () => import("@/views/apps/moisturizers/one.vue"),
+        meta: {
+          pageTitle: "one",
+          breadcrumbs: ["Apps", "oil_cream", "one"],
+        },
+      },
+      {
+        path: "/apps/moisturizers/add",
+        name: "apps-moisturizers-add",
+        component: () => import("@/views/apps/moisturizers/add.vue"),
+        meta: {
+          pageTitle: "add",
+          breadcrumbs: ["Apps", "oil_cream", "add"],
+        },
+      },
+      {
+        path: "/apps/moisturizers/update/:id",
+        name: "apps-moisturizers-update",
+        component: () => import("@/views/apps/moisturizers/update.vue"),
+        meta: {
+          pageTitle: "update",
+          breadcrumbs: ["Apps", "oil_cream", "update"],
+        },
+      },
+      {
+        path: "/apps/moisturizers/all",
+        name: "apps-moisturizers-all",
+        component: () => import("@/views/apps/moisturizers/show.vue"),
+        meta: {
+          pageTitle: "oil_cream",
+          breadcrumbs: ["Apps", "oil_cream"],
         },
       },
 
@@ -905,7 +951,6 @@ const router = createRouter({
     }
   },
 });
-
 router.beforeEach((to, from, next) => {
   document.title = `${to.meta.pageTitle} | ${import.meta.env.VITE_APP_NAME}`;
 

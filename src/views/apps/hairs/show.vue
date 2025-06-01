@@ -70,21 +70,23 @@
         @page-change="fetching"
       >
         <!-- Name Column -->
-        <template v-slot:name="{ row: hairType }">{{ hairType.name }}</template>
+        <template v-slot:name="{ row: hairType }">{{
+          hairType.name[locale]
+        }}</template>
 
         <!-- Category Column -->
-        <template v-slot:category="{ row: hairType }">{{
-          hairType.category?.name || "-"
+        <template v-slot:texture="{ row: hairType }">{{
+          hairType.texture
         }}</template>
 
         <!-- Capacity Column -->
-        <template v-slot:capacity="{ row: hairType }">{{
-          hairType.capacity?.name || "-"
+        <template v-slot:pattern="{ row: hairType }">{{
+          hairType.pattern
         }}</template>
 
         <!-- Washes Count Column -->
-        <template v-slot:washes_count="{ row: hairType }">{{
-          hairType.washes_count
+        <template v-slot:day_interval="{ row: hairType }">{{
+          hairType.day_interval
         }}</template>
 
         <!-- Image Column -->
@@ -93,6 +95,7 @@
             v-if="hairType.image"
             :src="hairType.image"
             alt="Hair Type Image"
+            @error="hairType.image = '/media/clubs/default-club.png'"
             class="w-10 h-10 object-cover rounded"
           />
           <span v-else>-</span>
@@ -160,32 +163,32 @@ const sortOrder = ref(""); // 'asc' or 'desc'
 // Table header configuration
 const tableHeader = ref([
   {
-    columnName: "name",
-    columnLabel: "name",
+    columnName: "image",
+    columnLabel: "image",
     sortEnabled: true,
     columnWidth: 175,
   },
   {
-    columnName: "category",
-    columnLabel: "category",
+    columnName: "name",
+    columnLabel: "name",
     sortEnabled: false,
     columnWidth: 175,
   },
   {
-    columnName: "capacity",
-    columnLabel: "capacity",
+    columnName: "texture",
+    columnLabel: "texture",
     sortEnabled: false,
     columnWidth: 175,
   },
   {
-    columnName: "washes_count",
-    columnLabel: "number_of_washes",
+    columnName: "pattern",
+    columnLabel: "pattern",
     sortEnabled: true,
     columnWidth: 150,
   },
   {
-    columnName: "image",
-    columnLabel: "image",
+    columnName: "day_interval",
+    columnLabel: "day_interval",
     sortEnabled: false,
     columnWidth: 100,
   },
@@ -198,8 +201,8 @@ const tableHeader = ref([
 ]);
 
 // Watch for changes in search, sortField, or sortOrder
-watch([search, sortField, sortOrder, locale], () => {
-  fetching(1); // Reset to first page when any filter/sort changes
+watch([search, sortField, sortOrder, locale], async () => {
+  await fetching(1); // Reset to first page when any filter/sort changes
 });
 
 // Handle sorting
@@ -209,8 +212,8 @@ const sort = async ({ label, order }) => {
 };
 
 // Debounced search handler
-const debouncedSearch = debounce(() => {
-  fetching(1); // Reset to first page when searching
+const debouncedSearch = debounce(async () => {
+  await fetching(1); // Reset to first page when searching
 }, 500);
 
 // Fetch hair types with pagination, search, and sorting
@@ -219,7 +222,7 @@ const fetching = async (page = 1) => {
     load.value = true;
 
     // Build the API URL with query parameters
-    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes?page=${page}`;
+    let url = `${import.meta.env.VITE_APP_API_URL_NEW}/hair-types?page=${page}`;
 
     // Add search parameter if search term exists
     if (search.value.length > 2) {
@@ -250,7 +253,7 @@ const fetching = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data["hair_types "]];
     initHairTypes.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;
@@ -287,7 +290,7 @@ const deleteHairType = async (id) => {
   if (confirmResult.isConfirmed) {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes/${id}`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/hair-types/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -345,7 +348,7 @@ const deleteSelectedHairTypes = async () => {
     try {
       // Delete all selected hair types in parallel
       const deletePromises = selectedIds.value.map((id) =>
-        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/hairtypes/${id}`, {
+        fetch(`${import.meta.env.VITE_APP_API_URL_NEW}/hair-types/${id}`, {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,

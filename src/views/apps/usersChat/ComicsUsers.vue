@@ -53,21 +53,28 @@
         :loading="load"
       >
         <!-- Name Column -->
-        <template v-slot:name="{ row: user }">
-          {{ user.name }}
+        <template v-slot:first_name="{ row: user }">
+          {{ user.first_name }}
         </template>
         <!-- Email Column -->
-        <template v-slot:phone="{ row: user }">
-          {{ user.phone }}
+        <template v-slot:last_name="{ row: user }">
+          {{ user.last_name }}
         </template>
         <!-- Role Column -->
-        <template v-slot:type_hair="{ row: user }">
+        <template v-slot:phone="{ row: user }">
           <!-- {{ format(user.birthday, "dd-mm-yyyy") }} -->
 
-          {{ user.type_hair }}
+          {{ user.phone }}
         </template>
-        <template v-slot:last_hair_wash="{ row: user }">
-          {{ format(user.last_hair_wash, "dd-mm-yyyy") }}
+        <template v-slot:phone_verified_at="{ row: user }">
+          {{
+            user.phone_verified_at
+              ? format(user.phone_verified_at, "dd-mm-yyyy")
+              : "-"
+          }}
+        </template>
+        <template v-slot:created_at="{ row: user }">
+          {{ user.created_at ? format(user.created_at, "dd-mm-yyyy") : "-" }}
         </template>
 
         <!-- Actions Column -->
@@ -145,10 +152,16 @@ const sortOrder = ref(""); // 'asc' or 'desc'
 // Table headers configuration
 const tableHeader = ref([
   {
-    columnName: "name",
-    columnLabel: "name",
+    columnName: "first_name",
+    columnLabel: "first_name",
     sortEnabled: false,
     columnWidth: 135,
+  },
+  {
+    columnName: "last_name",
+    columnLabel: "last_name",
+    sortEnabled: true,
+    columnWidth: 200,
   },
   {
     columnName: "phone",
@@ -157,14 +170,14 @@ const tableHeader = ref([
     columnWidth: 200,
   },
   {
-    columnName: "type_hair",
-    columnLabel: "type_hair",
+    columnName: "phone_verified_at",
+    columnLabel: "phone_verified_at",
     sortEnabled: true,
-    columnWidth: 200,
+    columnWidth: 150,
   },
   {
-    columnName: "last_hair_wash",
-    columnLabel: "last_hair_wash",
+    columnName: "created_at",
+    columnLabel: "created_at",
     sortEnabled: true,
     columnWidth: 150,
   },
@@ -231,7 +244,7 @@ const fetchUsers = async (page = 1) => {
 
     const result = await response.json();
     if (result.status) {
-      tableData.value = [...result.data.data];
+      tableData.value = [...result.data.users];
 
       filteredData.value = [...tableData.value];
       dataVal.value = result.data.meta.total;

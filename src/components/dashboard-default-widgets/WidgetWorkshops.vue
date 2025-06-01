@@ -1,13 +1,28 @@
 <template>
-  <div class="card card-flush" :class="className">
+  <div
+    :class="widgetClasses"
+    class="card theme-dark-bg-body"
+    :style="`background-color: ${widgetColor}`"
+  >
     <!--begin::Header-->
     <div class="card-header pt-5">
-      <!--begin::Title-->
-      <h3 class="card-title align-items-start flex-column">
-        <span class="card-label fw-bold text-gray-900">
-          {{ $t("Number Of Uploaded Comics By Day") }}
-        </span>
-      </h3>
+      <div class="flex gap-4 items-center justify-between w-full">
+        <!--begin::Title-->
+        <h3 class="card-title align-items-start flex-column">
+          <span class="card-label fw-bold text-gray-900">
+            {{ $t(title) }}
+          </span>
+        </h3>
+        <div>
+          <el-date-picker
+            v-model="date"
+            type="months"
+            placeholder="Pick one or more months"
+            :disabled-date="disabledAfterCurrentMonth"
+            value-format="YYYY-MM"
+          />
+        </div>
+      </div>
       <!--end::Title-->
     </div>
     <!--end::Header-->
@@ -19,9 +34,7 @@
         class="min-h-auto w-100 ps-4 pe-6"
         ref="chartRef"
         :options="chart"
-        :series="[
-          { name: $t('Number Of Uploaded Comics By Day'), data: [...data] },
-        ]"
+        :series="[{ name: $t(title), data: [...data] }]"
         :height="height"
       ></apexchart>
       <!--end::Chart-->
@@ -46,9 +59,29 @@ import { getCSSVariableValue } from "@/assets/ts/_utils";
 import { useThemeStore } from "@/stores/theme";
 import { useI18n } from "vue-i18n";
 
+const labelColor = getCSSVariableValue("--bs-gray-800");
+const strokeColor = getCSSVariableValue("--bs-gray-300");
+
+const date = ref();
+const disabledAfterCurrentMonth = (date) => {
+  const now = new Date();
+  return (
+    date.getFullYear() > now.getFullYear() ||
+    (date.getFullYear() === now.getFullYear() &&
+      date.getMonth() > now.getMonth())
+  );
+};
+const emit = defineEmits(["date"]);
+
+watch(date, (newVal) => {
+  emit("date", newVal);
+});
+
 // Props
 const props = defineProps({
-  className: { type: String, required: false },
+  title: { type: String, required: false },
+  widgetClasses: { type: String, required: false },
+  widgetColor: { type: String, required: false },
   data: { required: false },
   height: { type: Number, required: true },
 });
@@ -116,7 +149,6 @@ const { locale } = useI18n();
 
 // Chart options generator
 const chartOptions = (height, tickAmount) => {
-  const labelColor = getCSSVariableValue("--bs-gray-500");
   const borderColor = getCSSVariableValue("--bs-border-dashed-color");
 
   // Define colors for series
@@ -157,7 +189,7 @@ const chartOptions = (height, tickAmount) => {
       curve: "smooth",
       show: true,
       width: 3,
-      colors: [pendingColor, approvedColor, rejectedColor], // Assign colors to series
+      color: strokeColor,
     },
     xaxis: {
       categories: generateDaysOfMonth(), // Generate days of the current month up to today
@@ -187,7 +219,8 @@ const chartOptions = (height, tickAmount) => {
         offsetX: locale.value === "en" ? 5 : -10, // Add padding to the left and right of y-axis labels
       },
     },
-    colors: [pendingColor, approvedColor, rejectedColor], // Color configuration for area fill
+    colors: ["#ffffff"],
+
     grid: {
       borderColor: borderColor,
       strokeDashArray: 4,

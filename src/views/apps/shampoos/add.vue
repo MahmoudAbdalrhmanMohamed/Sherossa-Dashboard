@@ -7,69 +7,162 @@
       @submit.prevent="onSubmit"
     >
       <div class="modal-body py-10">
+        <!-- Name and Description in English and Arabic -->
         <div
-          class="mb-10 flex flex-col items-center justify-center md:flex-row gap-4"
+          class="flex justify-center items-center gap-5 md:flex-row flex-col"
         >
-          <div class="w-full" v-for="lang in languages" :key="lang.code">
-            <!-- Name -->
+          <div class="w-full">
             <div class="w-full mb-5">
               <label class="form-label fs-6 fw-bold text-gray-900">{{
-                $t(`name.${lang.code}`)
+                $t("name_english")
               }}</label>
-              <el-form-item :prop="`names.${lang.code}`">
+              <el-form-item prop="name_en">
                 <el-input
                   class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-                  v-model="formData.names[lang.code]"
+                  v-model="formData.name_en"
                   autocomplete="off"
                 />
               </el-form-item>
             </div>
             <div class="w-full mb-5">
               <label class="form-label fs-6 fw-bold text-gray-900">{{
-                $t(`description.${lang.code}`)
+                $t("description_english")
               }}</label>
-              <el-form-item :prop="`descriptions.${lang.code}`">
-                <el-input
+              <el-form-item prop="description_en">
+                <!-- <el-input
                   type="textarea"
                   :rows="4"
                   class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
-                  v-model="formData.descriptions[lang.code]"
+                  v-model="formData.description_en"
                   autocomplete="off"
+                /> -->
+                <div class="flex w-full flex-col">
+                  <EditorComponent v-model="formData.description_en" />
+                  <small class="block text-gray-500">
+                    {{ formData.description_en?.length || 0 }}/200 characters
+                  </small>
+                </div>
+              </el-form-item>
+            </div>
+          </div>
+          <div class="w-full">
+            <div class="w-full mb-5">
+              <label class="form-label fs-6 fw-bold text-gray-900">{{
+                $t("name_arabic")
+              }}</label>
+              <el-form-item prop="name_ar">
+                <el-input
+                  class="bg-[var(--bs-gray-100)] border-[var(--bs-gray-100)] rounded-lg"
+                  v-model="formData.name_ar"
+                  autocomplete="off"
+                  dir="rtl"
                 />
+              </el-form-item>
+            </div>
+            <div class="w-full mb-5">
+              <label class="form-label fs-6 fw-bold text-gray-900">{{
+                $t("description_arabic")
+              }}</label>
+              <el-form-item prop="description_ar">
+                <div class="flex w-full flex-col">
+                  <EditorComponent v-model="formData.description_ar" />
+                  <small class="block text-gray-500">
+                    {{ formData.description_ar?.length || 0 }}/200 characters
+                  </small>
+                </div>
               </el-form-item>
             </div>
           </div>
         </div>
 
-        <!-- Status (Single Select) -->
+        <!-- Company Select -->
         <div class="fv-row mb-10">
           <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("select as it shampoo or oil or cream or conditioner")
+            $t("company")
           }}</label>
-          <el-form-item prop="categories">
+          <el-form-item prop="company_id">
             <el-select
-              v-model="formData.categories"
-              :placeholder="
-                $t('select as it shampoo or oil or cream or conditioner')
-              "
+              v-model="formData.company_id"
+              :placeholder="$t('select_company')"
               size="large"
-              class="form-control-solid"
-              tabindex="9"
-              name="select"
+              class="w-full"
+              filterable
+              remote
+              :remote-method="fetchCompanies"
+              @popup-scroll="fetchMoreCompanies"
             >
               <el-option
-                v-for="sport in categories"
-                :key="sport"
-                :label="sport"
-                :value="sport"
+                v-for="company in companies"
+                :key="company.id"
+                :label="company.name"
+                :value="company.id"
+              >
+                <div class="flex item-center gap-2">
+                  <p>{{ company.name }}</p>
+                  <img
+                    class="w-12 h-12"
+                    :src="company.image"
+                    @error="company.image = '/media/clubs/default-club.png'"
+                  />
+                </div>
+              </el-option>
+            </el-select>
+          </el-form-item>
+        </div>
+
+        <!-- Category Type Select -->
+        <div class="fv-row mb-10">
+          <label class="form-label fs-6 fw-bold text-gray-900">{{
+            $t("select_type")
+          }}</label>
+          <el-form-item prop="category_type">
+            <el-select
+              v-model="formData.category_type"
+              :placeholder="$t('select_type')"
+              size="large"
+              class="w-full"
+            >
+              <el-option
+                v-for="type in ['shampoo', 'conditioner']"
+                :key="type"
+                :label="type"
+                :value="type"
               />
             </el-select>
           </el-form-item>
         </div>
 
+        <!-- Hair Types Multi-Select -->
         <div class="fv-row mb-10">
           <label class="form-label fs-6 fw-bold text-gray-900">{{
-            $t("image_file")
+            $t("hair_types")
+          }}</label>
+          <el-form-item prop="hair_type_ids">
+            <el-select
+              v-model="formData.hair_type_ids"
+              :placeholder="$t('select_hair_types')"
+              size="large"
+              class="w-full"
+              multiple
+              filterable
+              remote
+              :remote-method="fetchHairTypes"
+              @popup-scroll="fetchMoreHairTypes"
+            >
+              <el-option
+                v-for="hairType in hairTypes"
+                :key="hairType.id"
+                :label="hairType.name[locale]"
+                :value="hairType.id"
+              />
+            </el-select>
+          </el-form-item>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="fv-row mb-10">
+          <label class="form-label fs-6 fw-bold text-gray-900">{{
+            $t("image")
           }}</label>
           <el-form-item prop="image_file">
             <el-upload
@@ -78,6 +171,8 @@
               :limit="1"
               :auto-upload="false"
               list-type="picture-card"
+              accept="image/*"
+              @change="handlePreview"
             >
               <el-button type="primary">{{ $t("upload") }}</el-button>
             </el-upload>
@@ -111,73 +206,188 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import Swal from "sweetalert2";
-import { useFetch } from "@vueuse/core";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { useFetch } from "@vueuse/core";
 
-const { locale, t } = useI18n();
-const categories = ref([t("shampoo"), t("cream"), t("oil"), t("conditioner")]);
-
+const { t, locale } = useI18n();
 const formRef = ref(null);
 const dialogImageUrl = ref(null);
 const dialogVisible = ref(null);
 const loading = ref(false);
-
 const router = useRouter();
 
-const languages = [
-  { lang: "arabic", code: "ar" },
-  { lang: "english", code: "en" },
-];
-
 const formData = ref({
-  names: {},
-  descriptions: {},
-  categories: "",
+  name_en: "",
+  name_ar: "",
+  description_en: "",
+  description_ar: "",
+  company_id: "",
+  shampoo_id: "",
+  oil_id: "",
+  cream_id: "",
+  conditioner_id: "",
+  hair_type_ids: [],
   image_file: [],
 });
 
 const rules = ref({
-  names: Object.fromEntries(
-    languages.map(({ code }) => [
-      code,
-      {
-        required: true,
-        message: `${code} Name is required`,
-        min: 4,
-        trigger: "blur",
-      },
-    ]),
-  ),
-  descriptions: Object.fromEntries(
-    languages.map(({ code }) => [
-      code,
-      {
-        required: true,
-        message: `${code} Name is required`,
-        min: 4,
-        trigger: "blur",
-      },
-    ]),
-  ),
-  categories: [
-    { required: true, message: "categories is required", trigger: "change" },
+  name_en: [
+    { required: true, message: "English name is required", trigger: "blur" },
+    { min: 3, message: "Minimum 3 characters", trigger: "blur" },
+  ],
+  name_ar: [
+    { required: true, message: "Arabic name is required", trigger: "blur" },
+    { min: 3, message: "Minimum 3 characters", trigger: "blur" },
+  ],
+  description_en: [
+    {
+      required: true,
+      message: "English description is required",
+      trigger: "blur",
+    },
+    { min: 10, message: "Minimum 10 characters", trigger: "blur" },
+  ],
+  description_ar: [
+    {
+      required: true,
+      message: "Arabic description is required",
+      trigger: "blur",
+    },
+    { min: 10, message: "Minimum 10 characters", trigger: "blur" },
+  ],
+  company_id: [
+    { required: true, message: "Company is required", trigger: "change" },
+  ],
+  hair_type_ids: [
+    {
+      required: true,
+      message: "At least one hair type is required",
+      trigger: "change",
+    },
   ],
   image_file: [
-    { required: true, message: "image_file is required", trigger: "change" },
+    { required: true, message: "Image is required", trigger: "change" },
   ],
 });
 
-const resetForm = () => {
-  formRef.value?.resetFields();
-  formData.value = {
-    names: {},
-    descriptions: {},
-    categories: "",
-    image_file: [],
-  };
+// For companies
+const companies = ref([]);
+const companiesPage = ref(1);
+const companiesTotalPages = ref(1);
+const companiesSearchQuery = ref("");
+
+// For products (shampoos, oils, creams, conditioners)
+const products = ref([]);
+const productsPage = ref(1);
+const productsTotalPages = ref(1);
+const productsSearchQuery = ref("");
+
+// For hair types
+const hairTypes = ref([]);
+const hairTypesPage = ref(1);
+const hairTypesTotalPages = ref(1);
+const hairTypesSearchQuery = ref("");
+
+// Fetch companies with search and pagination
+const fetchCompanies = async (search = "") => {
+  companiesSearchQuery.value = search;
+  companiesPage.value = 1;
+
+  try {
+    const { data } = await useFetch(
+      `${import.meta.env.VITE_APP_API_URL_NEW}/companies?search=${search}&page=${companiesPage.value}`,
+      {
+        method: "GET",
+        headers: {
+          "X-Localization": locale.value,
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+        },
+      },
+    ).json();
+
+    companies.value = [...data.value.data.companies];
+    companiesTotalPages.value = data.value.data.meta.total_pages;
+  } catch (error) {
+    console.error("Error fetching companies:", error);
+  }
+};
+
+// Fetch more companies
+const fetchMoreCompanies = async () => {
+  if (companiesPage.value < companiesTotalPages.value) {
+    companiesPage.value += 1;
+    try {
+      const { data } = await useFetch(
+        `${import.meta.env.VITE_APP_API_URL_NEW}/companies?search=${companiesSearchQuery.value}&page=${companiesPage.value}`,
+        {
+          method: "GET",
+          headers: {
+            "X-Localization": locale.value,
+            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          },
+        },
+      ).json();
+
+      companies.value.push(...data.value.data.companies);
+    } catch (error) {
+      console.error("Error fetching more companies:", error);
+    }
+  }
+};
+
+// Fetch hair types with search and pagination
+const fetchHairTypes = async (search = "") => {
+  hairTypesSearchQuery.value = search;
+  hairTypesPage.value = 1;
+
+  try {
+    const { data } = await useFetch(
+      `${import.meta.env.VITE_APP_API_URL_NEW}/hair-types?search=${search}&page=${hairTypesPage.value}`,
+      {
+        method: "GET",
+        headers: {
+          "X-Localization": locale.value,
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+        },
+      },
+    ).json();
+
+    hairTypes.value = [...data.value.data["hair_types "]];
+    hairTypesTotalPages.value = data.value.data.meta.total_pages;
+  } catch (error) {
+    console.error("Error fetching hair types:", error);
+  }
+};
+
+// Fetch more hair types
+const fetchMoreHairTypes = async () => {
+  if (hairTypesPage.value < hairTypesTotalPages.value) {
+    hairTypesPage.value += 1;
+    try {
+      const { data } = await useFetch(
+        `${import.meta.env.VITE_APP_API_URL_NEW}/hair-types?search=${hairTypesSearchQuery.value}&page=${hairTypesPage.value}`,
+        {
+          method: "GET",
+          headers: {
+            "X-Localization": locale.value,
+            Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          },
+        },
+      ).json();
+
+      hairTypes.value.push(...data.value.data["hair_types "]);
+    } catch (error) {
+      console.error("Error fetching more hair types:", error);
+    }
+  }
+};
+
+const handlePreview = (uploadFile) => {
+  dialogImageUrl.value = URL.createObjectURL(uploadFile.raw);
+  dialogVisible.value = true;
 };
 
 const onSubmit = () => {
@@ -188,25 +398,33 @@ const onSubmit = () => {
 
     try {
       const payload = new FormData();
-      // Add names and descriptions
-      languages.forEach((lang) => {
-        payload.append("name[]", formData.value.names[lang.code]);
+
+      // Append text fields
+      payload.append("name[en]", formData.value.name_en);
+      payload.append("name[ar]", formData.value.name_ar);
+      payload.append("description[en]", formData.value.description_en);
+      payload.append("description[ar]", formData.value.description_ar);
+      payload.append("company_id", formData.value.company_id);
+      payload.append("type", formData.value.category_type);
+
+      // Append hair type IDs
+      formData.value.hair_type_ids.forEach((id) => {
+        payload.append("hair_types[]", id);
       });
-      languages.forEach((lang) => {
-        payload.append("description[]", formData.value.descriptions[lang.code]);
-      });
-      payload.append("image_file", formData.value.image_file[0].raw);
-      payload.append("categories", formData.value.categories);
+
+      // Append image file if exists
+      if (formData.value.image_file[0]?.raw) {
+        payload.append("image_file", formData.value.image_file[0].raw);
+      }
 
       const response = await fetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/shampoos`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/products`,
         {
           method: "POST",
           headers: {
             Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-            "Content-Type": "application/json",
           },
-          body: JSON.stringify(payload),
+          body: payload,
         },
       );
 
@@ -215,14 +433,23 @@ const onSubmit = () => {
 
       if (response.ok && data?.status) {
         Swal.fire({
-          text: "shampoos added successfully!",
+          text: "Item added successfully!",
           icon: "success",
           confirmButtonText: "OK",
         });
-        resetForm();
         router.push({ name: "apps-shampoos-all" });
-      } else {
-        throw new Error(data.message || "Failed to add shampoos.");
+      } else if (data?.errors) {
+        // Flatten and join all error messages
+        const errorMessages = Object.entries(data.errors)
+          .map(([field, messages]) => messages.join("\n"))
+          .join("\n");
+
+        Swal.fire({
+          title: "Validation Error",
+          text: errorMessages,
+          icon: "error",
+          confirmButtonText: "OK",
+        });
       }
     } catch (error) {
       loading.value = false;
@@ -234,4 +461,24 @@ const onSubmit = () => {
     }
   });
 };
+
+// Initial fetch
+const fetchInitialData = async () => {
+  loading.value = true;
+  try {
+    await Promise.all([fetchCompanies(), fetchHairTypes()]);
+    loading.value = false;
+  } catch (error) {
+    loading.value = false;
+    Swal.fire({
+      text: error.message || "Failed to load initial data",
+      icon: "error",
+      confirmButtonText: "OK",
+    });
+  }
+};
+
+onMounted(() => {
+  fetchInitialData();
+});
 </script>

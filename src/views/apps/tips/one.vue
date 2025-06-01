@@ -2,7 +2,7 @@
   <!--begin::Layout-->
   <div class="flex flex-col">
     <!--begin::Sidebar-->
-    <div v-if="clubData" class="flex-column flex-lg-row-auto w-full mb-10">
+    <div v-if="dataToShow" class="flex-column flex-lg-row-auto w-full mb-10">
       <!--begin::Card-->
       <div class="card mb-5 mb-xl-8">
         <!--begin::Card body-->
@@ -12,9 +12,8 @@
             <!--begin::Avatar-->
             <div class="symbol symbol-100px symbol-circle mb-7">
               <img
-                :src="clubData.logo || '/media/clubs/default-club.png'"
-                alt="Club Logo"
-                @error="clubData.logo = '/media/clubs/default-club.png'"
+                :src="dataToShow.image"
+                alt="image"
                 class="rounded-full w-[100px] h-[100px]"
               />
             </div>
@@ -23,26 +22,10 @@
             <!--begin::Name-->
             <a
               href="#"
-              class="fs-3 text-gray-800 text-hover-primary fw-bold mb-1"
+              class="fs-3 text-gray-800 block text-wrap break-all text-hover-primary fw-bold mb-1"
             >
-              {{ clubData.name }}
+              {{ dataToShow.name[locale] }}
             </a>
-            <!--end::Name-->
-
-            <!--begin::Location-->
-            <div class="text-muted fs-6 mb-3">
-              <KTIcon icon-name="location" icon-class="fs-4 me-1" />
-              {{ clubData.location }}
-            </div>
-            <!--end::Location-->
-
-            <!--begin::Status-->
-            <span
-              :class="`badge badge-light-${clubData.status === 'active' ? 'success' : 'danger'}`"
-            >
-              {{ clubData.status }}
-            </span>
-            <!--end::Status-->
           </div>
           <!--end::Summary-->
 
@@ -53,7 +36,7 @@
               role="button"
               @click="toggleDetails"
             >
-              {{ $t("clubDetails") }}
+              {{ $t("details") }}
               <span class="ms-2" :class="{ 'rotate-180': isDetailsOpen }">
                 <KTIcon icon-name="down" icon-class="fs-3" />
               </span>
@@ -62,159 +45,111 @@
           <!--end::Details toggle-->
 
           <!--begin::Details content-->
-          <div v-if="isDetailsOpen" id="kt_club_details">
+          <div v-if="isDetailsOpen" id="kt_comic_user_details">
             <div class="py-5 fs-6">
-              <!--begin::Info Items-->
-              <div class="d-flex flex-column gap-5">
-                <div>
-                  <div class="fw-bold">{{ $t("established") }}</div>
-                  <div class="text-gray-600">
-                    {{ formatDate(clubData.established_date) }}
-                  </div>
-                </div>
-
-                <div>
-                  <div class="fw-bold">{{ $t("membersCount") }}</div>
-                  <div class="text-gray-600">
-                    {{ clubData.members_count }}
-                  </div>
-                </div>
-
-                <div>
-                  <div class="fw-bold">{{ $t("facilities") }}</div>
-                  <div class="text-gray-600">
-                    {{ clubData.facilities || $t("noFacilities") }}
-                  </div>
-                </div>
-
-                <div>
-                  <div class="fw-bold">{{ $t("description") }}</div>
-                  <div class="text-gray-600">
-                    {{ clubData.description }}
-                  </div>
-                </div>
+              <!--begin::Badge-->
+              <div class="badge badge-light-info d-inline">
+                {{ $t("chapter") }}
               </div>
-              <!--end::Info Items-->
+              <!--end::Badge-->
+
+              <div class="fw-bold mt-5">{{ $t("id") }}</div>
+              <div class="text-gray-600">ID-{{ dataToShow.id }}</div>
+
+              <div class="fw-bold mt-5">{{ $t("shortDescription") }}</div>
+              <div
+                v-html="dataToShow.short_description[locale]"
+                class="text-gray-600"
+              ></div>
             </div>
           </div>
-          <!--end::Details content-->
+        </div>
+        <!--end::Card body-->
+      </div>
+      <div class="card mb-5 mb-xl-8">
+        <!--begin::Card body-->
+        <div class="card-body pt-15">
+          <div class="d-flex flex-stack fs-4 py-3">
+            <div
+              class="fw-bold rotate collapsible"
+              role="button"
+              @click="toggleDetailsV2"
+            >
+              {{ $t("description") }}
+              <span class="ms-2" :class="{ 'rotate-180': isDetailsOpenV2 }">
+                <KTIcon icon-name="down" icon-class="fs-3" />
+              </span>
+            </div>
+          </div>
+          <!--end::Details toggle-->
+
+          <!--begin::Details content-->
+          <div v-if="isDetailsOpenV2" id="kt_comic_user_details">
+            <div class="py-5 fs-6">
+              <div
+                v-html="dataToShow.description[locale]"
+                class="text-gray-600"
+              ></div>
+            </div>
+          </div>
         </div>
         <!--end::Card body-->
       </div>
       <!--end::Card-->
     </div>
-    <!--end::Sidebar-->
 
-    <!-- Loading state -->
+    <!--begin::Main Content-->
     <div v-else class="w-full h-screen grid place-items-center">
       <span class="loader"></span>
     </div>
-
-    <!--begin::Main Content-->
-    <div v-if="clubData" class="flex-lg-row-fluid">
-      <!--begin::Tabs-->
-      <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
-        <li class="nav-item">
-          <a
-            class="nav-link active"
-            data-bs-toggle="tab"
-            href="#kt_club_followers_tab"
-            >{{ $t("followers") }}</a
-          >
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="tab" href="#kt_club_videos_tab">{{
-            $t("reels")
-          }}</a>
-        </li>
-        <li class="nav-item">
-          <a
-            class="nav-link"
-            data-bs-toggle="tab"
-            href="#kt_club_coaches_tab"
-            >{{ $t("coaches") }}</a
-          >
-        </li>
-        <li class="nav-item">
-          <a
-            class="nav-link"
-            data-bs-toggle="tab"
-            href="#kt_club_editors_tab"
-            >{{ $t("editors") }}</a
-          >
-        </li>
-      </ul>
-      <!--end::Tabs-->
-
-      <!--begin::Tab Content-->
-      <div class="tab-content" id="myTabContent">
-        <!--begin::Followers Tab-->
-        <div
-          class="tab-pane fade show active"
-          id="kt_club_followers_tab"
-          role="tabpanel"
-        >
-          <Followers :club-id="clubData.id" />
-        </div>
-        <!--end::Followers Tab-->
-
-        <!--begin::Videos Tab-->
-        <div class="tab-pane fade" id="kt_club_videos_tab" role="tabpanel">
-          <Videos :club-id="clubData.id" />
-        </div>
-        <!--end::Videos Tab-->
-
-        <!--begin::Coaches Tab-->
-        <div class="tab-pane fade" id="kt_club_coaches_tab" role="tabpanel">
-          <Coaches :club-id="clubData.id" />
-        </div>
-        <div class="tab-pane fade" id="kt_club_editors_tab" role="tabpanel">
-          <Editors :club-id="clubData.id" />
-        </div>
-        <!--end::Coaches Tab-->
+    <div class="tab-content" id="myTabContent">
+      <!--begin:::Tab pane-->
+      <div
+        v-if="dataToShow"
+        class="tab-pane fade show active"
+        id="kt_comic_user_overview_tab"
+        role="tabpanel"
+      >
+        <!-- Comments -->
+        <!-- <Comments></Comments> -->
       </div>
-      <!--end::Tab Content-->
     </div>
-    <!--end::Main Content-->
   </div>
-  <!--end::Layout-->
 </template>
 
 <script setup>
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import Swal from "sweetalert2";
+// import Comments from "@/components/cards/Comments.vue";
 import { useRoute } from "vue-router";
-import Videos from "@/components/cards/Videos.vue";
-import Followers from "@/components/cards/Followers.vue";
-import Coaches from "@/components/cards/Coaches.vue";
-import Editors from "@/components/cards/Editors.vue";
-import KTIcon from "@/core/helpers/kt-icon/KTIcon.vue";
 
-const { t, locale } = useI18n();
-const route = useRoute();
+const { locale } = useI18n();
 
-// Reactive state
+// Reactive state for collapsible details
 const isDetailsOpen = ref(true);
-const clubData = ref(null);
-const loading = ref(false);
+const isDetailsOpenV2 = ref(true);
 
 // Toggle details visibility
 const toggleDetails = () => {
   isDetailsOpen.value = !isDetailsOpen.value;
 };
-
-// Format date
-const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString(locale.value);
+const toggleDetailsV2 = () => {
+  isDetailsOpenV2.value = !isDetailsOpenV2.value;
 };
 
-// Fetch club data
-const fetchClubData = async () => {
+const route = useRoute();
+const load = ref(false);
+
+// Mock data
+const dataToShow = ref();
+
+const fetching = async (page = 1) => {
   try {
-    loading.value = true;
+    load.value = true;
 
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/clubs/${route.params.id}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/tips/${route.params.id}`,
       {
         method: "GET",
         headers: {
@@ -225,81 +160,136 @@ const fetchClubData = async () => {
     );
 
     if (!response.ok) {
-      throw new Error(t("failedToLoadClubData"));
+      const errorData = await response.json(); // Parse error response body
+      console.error("Error response:", response.status, errorData);
+      // if (response.status === 401) {
+      //   localStorage.removeItem("authToken");
+      //   router.replace("/");
+      // }
     }
 
     const data = await response.json();
-    clubData.value = data.data;
+    dataToShow.value = data.data;
+    load.value = false;
   } catch (error) {
-    console.error("Error fetching club data:", error);
-    // Show error message to user
-  } finally {
-    loading.value = false;
+    load.value = false;
+    console.error("Error fetching data:", error);
   }
 };
 
 // Fetch initial data
-fetchClubData();
+fetching();
 </script>
 
 <style scoped>
-/* Club logo styling */
-.symbol img {
-  object-fit: cover;
-  border: 3px solid #f5f5f5;
-}
-
-/* Details section animation */
-.collapsible {
-  transition: all 0.3s ease;
-}
-
-.rotate-180 {
-  transform: rotate(180deg);
-}
-
-/* Badge styling */
-.badge-light-success {
-  background-color: #e8fff3;
-  color: #50cd89;
-}
-
-.badge-light-danger {
-  background-color: #fff5f8;
-  color: #f1416c;
-}
-
-/* Tab styling */
-.nav-link {
-  padding: 0.75rem 1.5rem;
+/* Base button styles */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
   font-weight: 600;
-  color: #5e6278;
-  border-bottom: 3px solid transparent;
+  cursor: pointer;
   transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #009ef7;
-  border-bottom-color: #009ef7;
+/* Gradient animation */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%
+  );
+  background-size: 200% 200%;
+  transition: background-position 0.5s ease;
+  z-index: 1;
+  border-radius: 12px;
 }
 
-/* Loading spinner */
-.loader {
-  width: 48px;
-  height: 48px;
-  border: 5px solid #f3f3f3;
-  border-top: 5px solid #009ef7;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+.btn:hover::before {
+  background-position: -100% -100%;
 }
 
-@keyframes spin {
+/* Accept button */
+.btn-accept {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+  color: white;
+  box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.btn-accept:hover {
+  background: linear-gradient(135deg, #81c784, #4caf50);
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-accept:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
+}
+
+/* Reject button */
+.btn-reject {
+  background: linear-gradient(135deg, #f44336, #e57373);
+  color: white;
+  box-shadow: 0 4px 6px rgba(244, 67, 54, 0.2);
+  position: relative;
+  z-index: 2;
+}
+
+.btn-reject:hover {
+  background: linear-gradient(135deg, #e57373, #f44336);
+  box-shadow: 0 6px 12px rgba(244, 67, 54, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-reject:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(244, 67, 54, 0.2);
+}
+
+/* Icon styles */
+.btn i {
+  font-size: 16px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+  color: white; /* Set icon color to white */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* Add a subtle glow */
+}
+
+/* Icon animation on hover */
+.btn:hover i {
+  transform: scale(1.2);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.8); /* Increase glow on hover */
+}
+
+/* Pulse animation for icons */
+@keyframes pulse {
   0% {
-    transform: rotate(0deg);
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
   }
   100% {
-    transform: rotate(360deg);
+    transform: scale(1);
   }
+}
+
+.pulse-icon {
+  animation: pulse 1.5s infinite;
 }
 </style>

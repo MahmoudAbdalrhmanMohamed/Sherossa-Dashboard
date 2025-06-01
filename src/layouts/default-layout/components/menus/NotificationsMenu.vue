@@ -56,6 +56,7 @@
             <template v-for="(item, index) in notifications" :key="index">
               <!--begin::Item-->
               <div
+                @click="markAsRead(item.id)"
                 class="d-flex flex-stack py-4 notification-item"
                 :class="{ 'hover-effect': !item.readIs }"
               >
@@ -63,10 +64,7 @@
                 <div class="d-flex align-items-center">
                   <!--begin::Symbol-->
                   <div class="symbol symbol-35px me-4">
-                    <span
-                      v-if="!item.readIs"
-                      class="symbol-label bg-light-warning"
-                    >
+                    <span v-if="!item.readIs" class="symbol-label bg-white">
                       <img
                         :src="getAssetPath('logo.webp')"
                         alt="Unread"
@@ -81,13 +79,10 @@
 
                   <!--begin::Title-->
                   <div class="mb-0 me-2">
-                    <router-link
-                      :to="item.route"
-                      @click="markAsRead(item.id)"
-                      class="fs-6 text-gray-800 text-hover-primary fw-bold"
-                    >
+                    <!--  :to="item.route" -->
+                    <div class="fs-6 text-gray-800 text-hover-primary fw-bold">
                       {{ item.title }}
-                    </router-link>
+                    </div>
                     <div class="text-gray-500 fs-7">
                       {{ item.created_at }}
                     </div>
@@ -175,33 +170,26 @@ const fetchData = async (page = 1) => {
 
     if (data.status) {
       if (page === 1) {
-        notifications.value = data.data.data;
+        notifications.value = data.data["notifications "];
       } else {
-        notifications.value = [...notifications.value, ...data.data.data];
+        notifications.value = [
+          ...notifications.value,
+          ...data.data["notifications "],
+        ];
       }
       totalNotifications.value = data.data.meta.total;
 
       // Check if there are more pages
-      if (data.data.data.length < data.data.meta.per_page) {
+      if (data.data["notifications "].length < data.data.meta.per_page) {
         hasMore.value = false;
       }
     } else {
-      // localStorage.removeItem("authToken");
-      // router.replace("/");
-      // Swal.fire({
-      //  icon: "error",
-      //  title: t("common.error"),
-      //  text: data.message || t("notifications.error.fetch"),
-      // });
+      localStorage.removeItem("authToken");
+      router.replace("/sign-in");
     }
   } catch (error) {
-    // localStorage.removeItem("authToken");
-    // router.replace("/");
-    //Swal.fire({
-    //  icon: "error",
-    // title: t("common.error"),
-    //text: error.message || t("notifications.error.fetch"),
-    //  });
+    localStorage.removeItem("authToken");
+    router.replace("/sign-in");
   } finally {
     loading.value = false;
     loadingMore.value = false;

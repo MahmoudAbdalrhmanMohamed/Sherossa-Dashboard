@@ -41,38 +41,38 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
-  {
-    sectionTitle: "categories",
-    route: "/categories",
-    keenthemesIcon: "abstract-39",
-    bootstrapIcon: "abstract-39",
-    pages: [
-      {
-        heading: "categories",
-        route: "/apps/categories/all",
-      },
-      {
-        heading: "addcategories",
-        route: "/apps/categories/add",
-      },
-    ],
-  },
-  {
-    sectionTitle: "thickness",
-    route: "/capacities",
-    keenthemesIcon: "abstract-43",
-    bootstrapIcon: "abstract-43",
-    pages: [
-      {
-        heading: "thickness",
-        route: "/apps/capacities/all",
-      },
-      {
-        heading: "addthickness",
-        route: "/apps/capacities/add",
-      },
-    ],
-  },
+  // {
+  //   sectionTitle: "categories",
+  //   route: "/categories",
+  //   keenthemesIcon: "abstract-39",
+  //   bootstrapIcon: "abstract-39",
+  //   pages: [
+  //     {
+  //       heading: "categories",
+  //       route: "/apps/categories/all",
+  //     },
+  //     {
+  //       heading: "addcategories",
+  //       route: "/apps/categories/add",
+  //     },
+  //   ],
+  // },
+  // {
+  //   sectionTitle: "thickness",
+  //   route: "/capacities",
+  //   keenthemesIcon: "abstract-43",
+  //   bootstrapIcon: "abstract-43",
+  //   pages: [
+  //     {
+  //       heading: "thickness",
+  //       route: "/apps/capacities/all",
+  //     },
+  //     {
+  //       heading: "addthickness",
+  //       route: "/apps/capacities/add",
+  //     },
+  //   ],
+  // },
   {
     sectionTitle: "shampoos_oil_condtional_cream",
     route: "/shampoos",
@@ -80,12 +80,34 @@ const MainMenuConfig: Array<MenuItem> = [
     bootstrapIcon: "abstract-31",
     pages: [
       {
-        heading: "shampoos_oil_condtional_cream",
-        route: "/apps/shampoos/all",
+        sectionTitle: "shampoos_condtional",
+        route: "/shampoos",
+        keenthemesIcon: "abstract-16",
+        sub: [
+          {
+            heading: "shampoos_condtional",
+            route: "/apps/shampoos/all",
+          },
+          {
+            heading: "add_shampoos_condtional",
+            route: "/apps/shampoos/add",
+          },
+        ],
       },
       {
-        heading: "add_shampoos_oil_condtional_cream",
-        route: "/apps/shampoos/add",
+        sectionTitle: "oil_cream",
+        route: "/moisturizers",
+        keenthemesIcon: "abstract-16",
+        sub: [
+          {
+            heading: "oil_cream",
+            route: "/apps/moisturizers/all",
+          },
+          {
+            heading: "add_oil_cream",
+            route: "/apps/moisturizers/add",
+          },
+        ],
       },
     ],
   },

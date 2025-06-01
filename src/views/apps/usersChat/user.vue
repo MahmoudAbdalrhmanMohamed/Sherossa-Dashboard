@@ -4,41 +4,65 @@
     <!--begin::Sidebar-->
     <div v-if="dataToShow" class="flex-column flex-lg-row-auto w-full mb-10">
       <!--begin::Card-->
-      <div class="card mb-5 mb-xl-8">
+      <div class="card mb-5 mb-xl-8 glass-card">
         <!--begin::Card body-->
         <div class="card-body pt-15">
           <!--begin::Summary-->
           <div class="d-flex flex-center flex-column mb-5">
-            <!--begin::Avatar-->
-            <div class="symbol symbol-100px symbol-circle mb-7">
+            <!--begin::Avatar with floating effect-->
+            <div class="symbol symbol-120px symbol-circle mb-7 floating-avatar">
+              <div class="avatar-glow"></div>
               <img
                 :src="'/media/temp.webp'"
                 alt="image"
-                class="rounded-full w-[100px] h-[100px]"
+                class="rounded-full w-[120px] h-[120px] object-cover border-4 border-white shadow-xl"
               />
             </div>
             <!--end::Avatar-->
 
-            <!--begin::Name-->
-            <a
-              href="#"
-              class="fs-3 text-gray-800 text-hover-primary fw-bold mb-1"
-            >
-              {{ dataToShow.name }}
+            <!--begin::Name with gradient text-->
+            <a href="#" class="fs-3 text-gradient fw-bold mb-1">
+              {{ dataToShow.first_name }} {{ dataToShow.last_name }}
             </a>
+
+            <!--begin::Joined date-->
+            <div class="text-sm text-gray-500 mt-1 flex items-center">
+              <KTIcon icon-name="calendar" icon-class="fs-5 me-2" />
+              Joined {{ format(dataToShow.joined_at, "dd-mm-yyyy") }}
+            </div>
+            <!--end::Joined date-->
           </div>
           <!--end::Summary-->
+
+          <!--begin::Hair type card-->
+          <div v-if="dataToShow.hair_type" class="hair-type-card mb-5">
+            <div class="d-flex align-items-center p-4">
+              <img
+                :src="dataToShow.hair_type.image"
+                alt="Hair type"
+                class="hair-type-image me-4"
+                @error="dataToShow.hair_type.image = '/media/temp.webp'"
+              />
+              <div>
+                <div class="text-sm text-gray-500">{{ $t("hair_type") }}</div>
+                <div class="text-sm text-gray-500 font-bold text-capitalize">
+                  {{ dataToShow.hair_type.name }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--end::Hair type card-->
 
           <!--begin::Details toggle-->
           <div class="d-flex flex-stack fs-4 py-3">
             <div
-              class="fw-bold rotate collapsible"
+              class="fw-bold rotate collapsible details-toggle"
               role="button"
               @click="toggleDetails"
             >
               {{ $t("details") }}
               <span class="ms-2" :class="{ 'rotate-180': isDetailsOpen }">
-                <KTIcon icon-name="down" icon-class="fs-3" />
+                <KTIcon icon-name="down" icon-class="fs-3 transition-all" />
               </span>
             </div>
           </div>
@@ -47,56 +71,112 @@
           <!--begin::Details content-->
           <div v-if="isDetailsOpen" id="kt_comic_user_details">
             <div class="py-5 fs-6">
-              <!--begin::Badge-->
+              <!--begin::Details grid-->
+              <div class="details-grid">
+                <div class="detail-item">
+                  <div class="fw-bold text-gray-500">
+                    {{ $t("account_id") }}
+                  </div>
+                  <div class="text-gray-800 font-mono">
+                    ID-{{ dataToShow.id }}
+                  </div>
+                </div>
 
-              <!--end::Badge-->
+                <div class="detail-item">
+                  <div class="fw-bold text-gray-500">{{ $t("phone") }}</div>
+                  <div class="text-gray-800">
+                    {{ dataToShow?.phone || $t("noData") }}
+                  </div>
+                </div>
 
-              <div class="fw-bold mt-5">{{ $t("account_id") }}</div>
-              <div class="text-gray-600">ID-{{ dataToShow.id }}</div>
+                <div class="detail-item">
+                  <div class="fw-bold text-gray-500">
+                    {{ $t("last_hair_wash") }}
+                  </div>
+                  <div class="text-gray-800">
+                    {{ dataToShow.routine?.last_wash || $t("noData") }}
+                  </div>
+                </div>
+              </div>
+              <!--end::Details grid-->
 
-              <div class="fw-bold mt-5">{{ $t("phone") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.phone || $t("noData") }}
-              </div>
+              <!--begin::Routine section-->
+              <div v-if="dataToShow.routine" class="routine-section mt-6">
+                <h5 class="section-title">{{ $t("hair_care_routine") }}</h5>
 
-              <div class="fw-bold mt-5">{{ $t("type_hair") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.type_hair || $t("noData") }}
-              </div>
+                <div class="routine-grid">
+                  <div class="routine-item" v-if="dataToShow.routine.shampoo">
+                    <div class="routine-icon shampoo">
+                      <KTIcon icon-name="bottle" icon-class="fs-2" />
+                    </div>
+                    <div class="routine-details">
+                      <div class="routine-type">{{ $t("shampoo") }}</div>
+                      <div class="routine-name">
+                        {{ dataToShow.routine.shampoo.name }}
+                      </div>
+                      <div class="routine-company">
+                        {{ dataToShow.routine.shampoo.company.name }}
+                      </div>
+                    </div>
+                  </div>
 
-              <div class="fw-bold mt-5">{{ $t("last_hair_wash") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.last_hair_wash || $t("noData") }}
+                  <div
+                    class="routine-item"
+                    v-if="dataToShow.routine.conditioner"
+                  >
+                    <div class="routine-icon conditioner">
+                      <KTIcon icon-name="bottle" icon-class="fs-2" />
+                    </div>
+                    <div class="routine-details">
+                      <div class="routine-type">{{ $t("conditioner") }}</div>
+                      <div class="routine-name">
+                        {{ dataToShow.routine.conditioner.name }}
+                      </div>
+                      <div class="routine-company">
+                        {{ dataToShow.routine.conditioner.company.name }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="routine-item"
+                    v-if="dataToShow.routine.moisturizer"
+                  >
+                    <div class="routine-icon moisturizer">
+                      <KTIcon icon-name="droplet" icon-class="fs-2" />
+                    </div>
+                    <div class="routine-details">
+                      <div class="routine-type">{{ $t("moisturizer") }}</div>
+                      <div class="routine-name">
+                        {{ dataToShow.routine.moisturizer.name }}
+                      </div>
+                      <div class="routine-company">
+                        {{ dataToShow.routine.moisturizer.company.name }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="fw-bold mt-5">{{ $t("feed_back") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.feed_back || $t("noData") }}
-              </div>
-              <div class="fw-bold mt-5">{{ $t("feed_back_des") }}</div>
-              <div class="text-gray-600">
-                {{ dataToShow?.feed_back_des || $t("noData") }}
-              </div>
+              <!--end::Routine section-->
             </div>
           </div>
+          <!--end::Details content-->
         </div>
         <!--end::Card body-->
       </div>
-      <div
-        class="tab-pane fade show active"
-        id="kt_club_followers_tab"
-        role="tabpanel"
-      >
-        <Followers />
-      </div>
-      <!--end::Card-->
+
+      <!--begin::Followers section-->
+
+      <!--end::Followers section-->
     </div>
   </div>
 </template>
 
 <script setup>
 import Followers from "@/components/cards/FollowersUsers.vue";
-
 import { useI18n } from "vue-i18n";
+import { format } from "date-fns";
+
 // Reactive state for collapsible details
 const isDetailsOpen = ref(true);
 
@@ -126,10 +206,10 @@ const fetching = async () => {
         },
       },
     ).json();
-    dataToShow.value = data?.value?.data || {}; // Fallback to an empty object
+    dataToShow.value = data?.value?.data || {};
   } catch (error) {
     console.error("Error fetching data:", error);
-    dataToShow.value = null; // Set to null on error to avoid further issues
+    dataToShow.value = null;
   }
 };
 
@@ -139,114 +219,201 @@ watch(locale, fetching);
 </script>
 
 <style scoped>
-/* Base button styles */
-.btn {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-/* Gradient animation */
-.btn::before {
-  content: "";
+/* Floating avatar animation */
+.floating-avatar {
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+.avatar-glow {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    45deg,
-    transparent 50%,
-    rgba(255, 255, 255, 0.2) 50%
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(100, 150, 255, 0.4) 0%,
+    transparent 70%
   );
-  background-size: 200% 200%;
-  transition: background-position 0.5s ease;
-  z-index: 1;
-  border-radius: 12px;
+  animation: pulse-glow 4s infinite;
 }
 
-.btn:hover::before {
-  background-position: -100% -100%;
-}
-
-/* Accept button */
-.btn-accept {
-  background: linear-gradient(135deg, #4caf50, #81c784);
-  color: white;
-  box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
-  position: relative;
-  z-index: 2;
-}
-
-.btn-accept:hover {
-  background: linear-gradient(135deg, #81c784, #4caf50);
-  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
-  transform: translateY(-2px);
-}
-
-.btn-accept:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2);
-}
-
-/* Reject button */
-.btn-reject {
-  background: linear-gradient(135deg, #f44336, #e57373);
-  color: white;
-  box-shadow: 0 4px 6px rgba(244, 67, 54, 0.2);
-  position: relative;
-  z-index: 2;
-}
-
-.btn-reject:hover {
-  background: linear-gradient(135deg, #e57373, #f44336);
-  box-shadow: 0 6px 12px rgba(244, 67, 54, 0.3);
-  transform: translateY(-2px);
-}
-
-.btn-reject:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 6px rgba(244, 67, 54, 0.2);
-}
-
-/* Icon styles */
-.btn i {
-  font-size: 16px;
-  transition:
-    transform 0.3s ease,
-    color 0.3s ease;
-  color: white; /* Set icon color to white */
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* Add a subtle glow */
-}
-
-/* Icon animation on hover */
-.btn:hover i {
-  transform: scale(1.2);
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.8); /* Increase glow on hover */
-}
-
-/* Pulse animation for icons */
-@keyframes pulse {
+@keyframes float {
   0% {
-    transform: scale(1);
+    transform: translateY(0px);
   }
   50% {
-    transform: scale(1.1);
+    transform: translateY(-10px);
   }
   100% {
-    transform: scale(1);
+    transform: translateY(0px);
   }
 }
 
-.pulse-icon {
-  animation: pulse 1.5s infinite;
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hair type card */
+.hair-type-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.hair-type-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Details toggle */
+.details-toggle {
+  color: #4b5563;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.details-toggle:hover {
+  background: rgba(159, 122, 234, 0.1);
+  color: #8b5cf6;
+}
+
+/* Details grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.detail-item {
+  background: rgba(249, 250, 251, 0.7);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 3px solid #8b5cf6;
+}
+
+/* Routine section */
+.section-title {
+  position: relative;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  color: #4b5563;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  border-radius: 3px;
+}
+
+.routine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.routine-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.routine-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.routine-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  color: white;
+}
+
+.routine-icon.shampoo {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+
+.routine-icon.conditioner {
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+}
+
+.routine-icon.moisturizer {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.routine-type {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.routine-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.routine-company {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .routine-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
