@@ -44,8 +44,8 @@
                 @error="dataToShow.hair_type.image = '/media/temp.webp'"
               />
               <div>
-                <div class="text-sm text-gray-500">{{ $t("hair_type") }}</div>
-                <div class="text-sm text-gray-500 font-bold text-capitalize">
+                <div class="text-sm">{{ $t("hair_type") }}</div>
+                <div class="text-sm font-bold text-capitalize">
                   {{ dataToShow.hair_type.name }}
                 </div>
               </div>
@@ -74,7 +74,7 @@
               <!--begin::Details grid-->
               <div class="details-grid">
                 <div class="detail-item">
-                  <div class="fw-bold text-gray-500">
+                  <div class="fw-bold">
                     {{ $t("account_id") }}
                   </div>
                   <div class="text-gray-800 font-mono">
@@ -83,14 +83,14 @@
                 </div>
 
                 <div class="detail-item">
-                  <div class="fw-bold text-gray-500">{{ $t("phone") }}</div>
+                  <div class="fw-bold">{{ $t("phone") }}</div>
                   <div class="text-gray-800">
                     {{ dataToShow?.phone || $t("noData") }}
                   </div>
                 </div>
 
                 <div class="detail-item">
-                  <div class="fw-bold text-gray-500">
+                  <div class="fw-bold">
                     {{ $t("last_hair_wash") }}
                   </div>
                   <div class="text-gray-800">
@@ -106,9 +106,14 @@
 
                 <div class="routine-grid">
                   <div class="routine-item" v-if="dataToShow.routine.shampoo">
-                    <div class="routine-icon shampoo">
-                      <KTIcon icon-name="bottle" icon-class="fs-2" />
-                    </div>
+                    <img
+                      :src="dataToShow.routine.shampoo.image"
+                      alt="Hair type"
+                      class="hair-type-image me-4"
+                      @error="
+                        dataToShow.routine.shampoo.image = '/media/temp.webp'
+                      "
+                    />
                     <div class="routine-details">
                       <div class="routine-type">{{ $t("shampoo") }}</div>
                       <div class="routine-name">
@@ -124,9 +129,15 @@
                     class="routine-item"
                     v-if="dataToShow.routine.conditioner"
                   >
-                    <div class="routine-icon conditioner">
-                      <KTIcon icon-name="bottle" icon-class="fs-2" />
-                    </div>
+                    <img
+                      :src="dataToShow.routine.conditioner.image"
+                      alt="Hair type"
+                      class="hair-type-image me-4"
+                      @error="
+                        dataToShow.routine.conditioner.image =
+                          '/media/temp.webp'
+                      "
+                    />
                     <div class="routine-details">
                       <div class="routine-type">{{ $t("conditioner") }}</div>
                       <div class="routine-name">
@@ -142,9 +153,15 @@
                     class="routine-item"
                     v-if="dataToShow.routine.moisturizer"
                   >
-                    <div class="routine-icon moisturizer">
-                      <KTIcon icon-name="droplet" icon-class="fs-2" />
-                    </div>
+                    <img
+                      :src="dataToShow.routine.moisturizer.image"
+                      alt="Hair type"
+                      class="hair-type-image me-4"
+                      @error="
+                        dataToShow.routine.moisturizer.image =
+                          '/media/temp.webp'
+                      "
+                    />
                     <div class="routine-details">
                       <div class="routine-type">{{ $t("moisturizer") }}</div>
                       <div class="routine-name">
@@ -164,10 +181,7 @@
         </div>
         <!--end::Card body-->
       </div>
-
-      <!--begin::Followers section-->
-
-      <!--end::Followers section-->
+      <Followers />
     </div>
   </div>
 </template>
@@ -220,7 +234,14 @@ watch(locale, fetching);
 
 <style scoped>
 /* Glass card effect */
-.glass-card {
+html[data-bs-theme="dark"] .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+html[data-bs-theme="light"] .glass-card {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   border-radius: 16px;
@@ -283,8 +304,19 @@ watch(locale, fetching);
 }
 
 /* Hair type card */
-.hair-type-card {
+html[data-bs-theme="light"] .hair-type-card {
   background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+html[data-bs-theme="dark"] .hair-type-card {
+  background: linear-gradient(
+    90deg,
+    rgba(42, 123, 155, 1) 34%,
+    rgba(87, 89, 199, 1) 72%,
+    rgba(83, 237, 219, 1) 99%
+  );
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
@@ -295,10 +327,17 @@ watch(locale, fetching);
   height: 48px;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  border-radius: 0.5rem;
 }
 
 /* Details toggle */
-.details-toggle {
+html[data-bs-theme="dark"] .details-toggle {
+  color: white;
+  transition: all 0.3s ease;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+html[data-bs-theme="light"] .details-toggle {
   color: #4b5563;
   transition: all 0.3s ease;
   padding: 8px 12px;
@@ -317,7 +356,13 @@ watch(locale, fetching);
   gap: 16px;
 }
 
-.detail-item {
+html[data-bs-theme="dark"] .detail-item {
+  background: #4b5563;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border-left: 3px solid #8b5cf6;
+}
+html[data-bs-theme="light"] .detail-item {
   background: rgba(249, 250, 251, 0.7);
   padding: 12px 16px;
   border-radius: 10px;
@@ -325,7 +370,13 @@ watch(locale, fetching);
 }
 
 /* Routine section */
-.section-title {
+html[data-bs-theme="dark"] .section-title {
+  position: relative;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  color: white;
+}
+html[data-bs-theme="light"] .section-title {
   position: relative;
   padding-bottom: 8px;
   margin-bottom: 16px;
@@ -349,7 +400,18 @@ watch(locale, fetching);
   gap: 16px;
 }
 
-.routine-item {
+html[data-bs-theme="dark"] .routine-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: #444;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+html[data-bs-theme="light"] .routine-item {
   display: flex;
   align-items: center;
   padding: 12px;
@@ -389,14 +451,23 @@ watch(locale, fetching);
   background: linear-gradient(135deg, #f59e0b, #f97316);
 }
 
-.routine-type {
+html[data-bs-theme="dark"] .routine-type {
+  font-size: 0.75rem;
+  color: rgb(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+html[data-bs-theme="light"] .routine-type {
   font-size: 0.75rem;
   color: #6b7280;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.routine-name {
+html[data-bs-theme="dark"] .routine-name {
+  font-weight: 600;
+}
+html[data-bs-theme="light"] .routine-name {
   font-weight: 600;
   color: #1f2937;
 }

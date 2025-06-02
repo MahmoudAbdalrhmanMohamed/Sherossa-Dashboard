@@ -2,6 +2,13 @@ import { createI18n } from "vue-i18n";
 
 const messages = {
   en: {
+    is_completed_shampoo: "Shampoo Completed",
+    no: "No",
+    yes: "Yes",
+    is_completed: "Completed",
+    session_date: "Session Date",
+    is_completed_conditioner: "Conditioner Completed",
+    is_completed_moisturizer: "Moisturizer Completed",
     feedback_type: "Feedback Type",
     feedbacks: "Feedbacks",
     loading: "Loading",
@@ -784,6 +791,13 @@ const messages = {
   },
 
   ar: {
+    is_completed_shampoo: "تم استخدام الشامبو",
+    no: "لا",
+    yes: "نعم",
+    is_completed: "مكتمل",
+    session_date: "تاريخ الجلسة",
+    is_completed_conditioner: "تم استخدام البلسم",
+    is_completed_moisturizer: "تم استخدام المرطب",
     feedback_type: "نوع الملاحظة",
     feedbacks: "الملاحظات",
     loading: "جارٍ التحميل",

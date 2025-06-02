@@ -44,10 +44,20 @@
         :loading="load"
       >
         <!-- Name Column -->
-        <template v-slot:name="{ row: follower }">
-          <span class="text-dark fw-bold d-block fs-6">{{
-            follower?.name || $t("noData")
-          }}</span>
+        <template v-slot:is_completed="{ row: follower }">
+          {{ follower?.is_completed ? $t("yes") : $t("no") }}
+        </template>
+        <template v-slot:session_date="{ row: follower }">
+          {{ follower?.session_date ? $t("yes") : $t("no") }}
+        </template>
+        <template v-slot:is_completed_shampoo="{ row: follower }">
+          {{ follower?.is_completed_shampoo ? $t("yes") : $t("no") }}
+        </template>
+        <template v-slot:is_completed_conditioner="{ row: follower }">
+          {{ follower?.is_completed_conditioner ? $t("yes") : $t("no") }}
+        </template>
+        <template v-slot:is_completed_moisturizer="{ row: follower }">
+          {{ follower?.is_completed_moisturizer ? $t("yes") : $t("no") }}
         </template>
       </Datatable>
     </div>
@@ -76,8 +86,32 @@ const initaialdataVal = ref();
 // Table headers
 const tableHeader = ref([
   {
-    columnName: "name",
-    columnLabel: "name",
+    columnName: "is_completed",
+    columnLabel: "is_completed",
+    sortEnabled: false,
+    columnWidth: 75,
+  },
+  {
+    columnName: "session_date",
+    columnLabel: "session_date",
+    sortEnabled: false,
+    columnWidth: 75,
+  },
+  {
+    columnName: "is_completed_shampoo",
+    columnLabel: "is_completed_shampoo",
+    sortEnabled: false,
+    columnWidth: 75,
+  },
+  {
+    columnName: "is_completed_conditioner",
+    columnLabel: "is_completed_conditioner",
+    sortEnabled: false,
+    columnWidth: 75,
+  },
+  {
+    columnName: "is_completed_moisturizer",
+    columnLabel: "is_completed_moisturizer",
     sortEnabled: false,
     columnWidth: 75,
   },
@@ -93,7 +127,7 @@ const debouncedSearch = debounce(async () => {
     load.value = true;
     const lowerSearch = search.value.toLowerCase();
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routines?search=${lowerSearch}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routine-schedules?search=${lowerSearch}`,
       {
         method: "GET",
         headers: {
@@ -103,7 +137,7 @@ const debouncedSearch = debounce(async () => {
       },
     );
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.routine_schedules];
     dataVal.value = data.data.meta.total;
     load.value = false;
   } else {
@@ -135,7 +169,7 @@ const fetchFollowers = async (page = 1) => {
     load.value = true;
 
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routines?page=${page}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/users/${route.params.id}/routine-schedules?page=${page}`,
       {
         method: "GET",
         headers: {
@@ -152,7 +186,7 @@ const fetchFollowers = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.routine_schedules];
     filteredData.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
     initaialdataVal.value = dataVal.value;
