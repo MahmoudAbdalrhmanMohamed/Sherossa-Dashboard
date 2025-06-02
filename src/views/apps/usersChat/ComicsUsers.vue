@@ -69,12 +69,12 @@
         <template v-slot:phone_verified_at="{ row: user }">
           {{
             user.phone_verified_at
-              ? format(user.phone_verified_at, "dd-mm-yyyy")
+              ? format(user.phone_verified_at, "dd-MM-yyyy")
               : "-"
           }}
         </template>
         <template v-slot:created_at="{ row: user }">
-          {{ user.created_at ? format(user.created_at, "dd-mm-yyyy") : "-" }}
+          {{ user.created_at ? format(user.created_at, "dd-MM-yyyy") : "-" }}
         </template>
 
         <!-- Actions Column -->

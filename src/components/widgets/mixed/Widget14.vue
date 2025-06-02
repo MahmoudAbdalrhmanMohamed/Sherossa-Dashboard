@@ -10,110 +10,114 @@
       <!--begin::Wrapper-->
       <div class="d-flex flex-column mb-7">
         <!--begin::Title-->
-        <a href="#" class="text-gray-900 text-hover-primary fw-bold fs-3"
-          >Summary</a
-        >
+        <a href="#" class="text-gray-900 text-hover-primary fw-bold fs-3">{{
+          $t("Summary")
+        }}</a>
         <!--end::Title-->
       </div>
       <!--end::Wrapper-->
 
       <!--begin::Row-->
-      <div class="row g-0">
-        <!--begin::Col-->
-        <div class="col-6">
-          <div class="d-flex align-items-center mb-9 me-2">
-            <!--begin::Symbol-->
-            <div class="symbol symbol-40px me-3">
-              <div class="symbol-label bg-body bg-opacity-50">
-                <KTIcon
-                  icon-name="abstract-42"
-                  icon-class="fs-1 text-gray-900"
-                />
-              </div>
+      <div class="flex items-center justify-center gap-4 xl:gap-16 flex-wrap">
+        <!-- Users Count -->
+        <div class="flex items-center justify-center text-center">
+          <!-- Symbol -->
+          <div class="w-10 h-10">
+            <div class="w-full h-full rounded flex items-center justify-center">
+              <KTIcon icon-name="abstract-42" class="text-xl text-gray-900" />
             </div>
-            <!--end::Symbol-->
+          </div>
 
-            <!--begin::Title-->
-            <div>
-              <div class="fs-5 text-dark fw-bold lh-1">$50K</div>
-              <div class="fs-7 text-gray-600 fw-semibold">Sales</div>
+          <!-- Title -->
+          <div>
+            <div class="text-2xl font-bold leading-none">
+              {{ formatNumber(Number(data.usersCount)) }}
             </div>
-            <!--end::Title-->
+            <div class="text-lg text-gray-600 font-semibold">
+              {{ $t("usersCount") }}
+            </div>
           </div>
         </div>
-        <!--end::Col-->
 
-        <!--begin::Col-->
-        <div class="col-6">
-          <div class="d-flex align-items-center mb-9 ms-2">
-            <!--begin::Symbol-->
-            <div class="symbol symbol-40px me-3">
-              <div class="symbol-label bg-body bg-opacity-50">
-                <KTIcon
-                  icon-name="abstract-45"
-                  icon-class="fs-1 text-gray-900"
-                />
-              </div>
+        <!-- Hair Types Count -->
+        <div class="flex items-center justify-center text-center">
+          <!-- Symbol -->
+          <div class="w-10 h-10">
+            <div class="w-full h-full rounded flex items-center justify-center">
+              <KTIcon icon-name="abstract-45" class="text-xl text-gray-900" />
             </div>
-            <!--end::Symbol-->
+          </div>
 
-            <!--begin::Title-->
-            <div>
-              <div class="fs-5 text-dark fw-bold lh-1">$4,5K</div>
-              <div class="fs-7 text-gray-600 fw-semibold">Revenue</div>
+          <!-- Title -->
+          <div>
+            <div class="text-2xl font-bold leading-none">
+              {{ formatNumber(Number(data.hairTypesCount)) }}
             </div>
-            <!--end::Title-->
+            <div class="text-lg text-gray-600 font-semibold">
+              {{ $t("hairTypesCount") }}
+            </div>
           </div>
         </div>
-        <!--end::Col-->
 
-        <!--begin::Col-->
-        <div class="col-6">
-          <div class="d-flex align-items-center me-2">
-            <!--begin::Symbol-->
-            <div class="symbol symbol-40px me-3">
-              <div class="symbol-label bg-body bg-opacity-50">
-                <KTIcon
-                  icon-name="abstract-21"
-                  icon-class="fs-1 text-gray-900"
-                />
-              </div>
+        <!-- Products Count -->
+        <div class="flex items-center justify-center text-center">
+          <!-- Symbol -->
+          <div class="w-10 h-10">
+            <div class="w-full h-full rounded flex items-center justify-center">
+              <KTIcon icon-name="abstract-21" class="text-xl text-gray-900" />
             </div>
-            <!--end::Symbol-->
+          </div>
 
-            <!--begin::Title-->
-            <div>
-              <div class="fs-5 text-dark fw-bold lh-1">40</div>
-              <div class="fs-7 text-gray-600 fw-semibold">Tasks</div>
+          <!-- Title -->
+          <div>
+            <div class="text-2xl font-bold leading-none">
+              {{ formatNumber(Number(data.productsCount)) }}
             </div>
-            <!--end::Title-->
+            <div class="text-lg text-gray-600 font-semibold">
+              {{ $t("productsCount") }}
+            </div>
           </div>
         </div>
-        <!--end::Col-->
 
-        <!--begin::Col-->
-        <div class="col-6">
-          <div class="d-flex align-items-center ms-2">
-            <!--begin::Symbol-->
-            <div class="symbol symbol-40px me-3">
-              <div class="symbol-label bg-body bg-opacity-50">
-                <KTIcon
-                  icon-name="abstract-44"
-                  icon-class="fs-1 text-gray-900"
-                />
-              </div>
+        <!-- Moisturizer Count -->
+        <div class="flex items-center justify-center text-center">
+          <!-- Symbol -->
+          <div class="w-10 h-10">
+            <div class="w-full h-full rounded flex items-center justify-center">
+              <KTIcon icon-name="abstract-44" class="text-xl text-gray-900" />
             </div>
-            <!--end::Symbol-->
+          </div>
 
-            <!--begin::Title-->
-            <div>
-              <div class="fs-5 text-dark fw-bold lh-1">$5.8M</div>
-              <div class="fs-7 text-gray-600 fw-semibold">Sales</div>
+          <!-- Title -->
+          <div>
+            <div class="text-2xl font-bold leading-none">
+              {{ formatNumber(Number(data.moisturizerCount)) }}
             </div>
-            <!--end::Title-->
+            <div class="text-lg text-gray-600 font-semibold">
+              {{ $t("moisturizerCount") }}
+            </div>
           </div>
         </div>
-        <!--end::Col-->
+
+        <!-- Tips Count -->
+        <div class="flex items-center justify-center text-center">
+          <!-- Symbol -->
+          <div class="w-10 h-10">
+            <div class="w-full h-full rounded flex items-center justify-center">
+              <KTIcon icon-name="abstract-45" class="text-xl text-gray-900" />
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div>
+            <div class="text-2xl font-bold leading-none">
+              {{ formatNumber(Number(data.tipsCount)) }}
+            </div>
+            <div class="text-lg text-gray-600 font-semibold">
+              {{ $t("tipsCount") }}
+            </div>
+          </div>
+        </div>
       </div>
       <!--end::Row-->
     </div>
@@ -121,20 +125,19 @@
   <!--end::Mixed Widget 14-->
 </template>
 
-<script lang="ts">
-import { getAssetPath } from "@/core/helpers/assets";
-import { defineComponent } from "vue";
-
-export default defineComponent({
-  name: "widget-14",
-  props: {
-    widgetClasses: String,
-    widgetColor: String,
-  },
-  setup() {
-    return {
-      getAssetPath,
-    };
-  },
+<script setup>
+const props = defineProps({
+  widgetClasses: String,
+  widgetColor: String,
+  data: Object,
 });
+function formatNumber(num) {
+  if (num >= 1_000_000) {
+    return (num / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+  } else if (num >= 1_000) {
+    return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+  } else {
+    return num.toString();
+  }
+}
 </script>

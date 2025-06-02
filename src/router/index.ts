@@ -414,22 +414,21 @@ const routes: Array<RouteRecordRaw> = [
         },
       },
       {
-        path: "/apps/reports/all",
-        name: "apps-contacts",
-        component: () =>
-          import("@/views/apps/contacts/PublishersComponent.vue"),
+        path: "/apps/feedbacks/all",
+        name: "apps-feedbacks",
+        component: () => import("@/views/apps/report/ReportsComponent.vue"),
         meta: {
-          pageTitle: "contacts",
-          breadcrumbs: ["forms", "contacts"],
+          pageTitle: "feedbacks",
+          breadcrumbs: ["feedbacks", "all"],
         },
       },
       {
-        path: "/forms/contacts/:id",
-        name: "apps-contacts-one",
-        component: () => import("@/views/apps/contacts/ContactUser.vue"),
+        path: "/apps/feedbacks/:id",
+        name: "apps-feedbacks-one",
+        component: () => import("@/views/apps/report/ReportOne.vue"),
         meta: {
-          pageTitle: "contacts",
-          breadcrumbs: ["forms", "contacts", "one"],
+          pageTitle: "feedbacks",
+          breadcrumbs: ["apps", "feedbacks", "one"],
         },
       },
 

@@ -127,18 +127,17 @@ const MainMenuConfig: Array<MenuItem> = [
       },
     ],
   },
-
+  {
+    heading: "feedbacks",
+    route: "/apps/feedbacks/all",
+    keenthemesIcon: "abstract-32",
+    bootstrapIcon: "abstract-32",
+  },
   {
     heading: "users",
     route: "/users/users",
     keenthemesIcon: "abstract-28",
     bootstrapIcon: "abstract-27",
-    sub: [
-      {
-        heading: "Users",
-        route: "/users/users",
-      },
-    ],
   },
   {
     sectionTitle: "admins",

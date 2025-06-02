@@ -25,25 +25,25 @@
                 class="p-0 pb-3 min-w-175px px-6"
                 :class="locale === 'en' ? 'text-start' : 'text-end'"
               >
-                {{ $t("username") }}
+                {{ $t("first_name") }}
               </th>
               <th
                 class="p-0 pb-3 min-w-100px"
                 :class="locale === 'en' ? 'text-start' : 'text-end'"
               >
+                {{ $t("last_name") }}
+              </th>
+              <th class="p-0 pb-3 min-w-100px">
                 {{ $t("phone") }}
               </th>
               <th class="p-0 pb-3 min-w-100px">
-                {{ $t("birthday") }}
+                {{ $t("phone_verified_at") }}
               </th>
               <th class="p-0 pb-3 min-w-100px">
-                {{ $t("current_team") }}
+                {{ $t("fcm_token") }}
               </th>
               <th class="p-0 pb-3 min-w-100px">
-                {{ $t("position") }}
-              </th>
-              <th class="p-0 pb-3 min-w-100px">
-                {{ $t("sport") }}
+                {{ $t("created_at") }}
               </th>
 
               <th class="p-0 pb-3 w-50px text-end">{{ $t("view") }}</th>
@@ -60,7 +60,7 @@
                         <router-link
                           :to="`/users/one/${row.id}`"
                           class="text-gray-600 light:text-black mb-1"
-                          >{{ row.username }}</router-link
+                          >{{ row.first_name }}</router-link
                         >
                       </div>
                     </div>
@@ -72,7 +72,7 @@
                         `badge py-3 fs-7 truncate`,
                         locale === 'en' ? '' : 'text-end',
                       ]"
-                      >{{ row.phone }}</span
+                      >{{ row.last_name }}</span
                     >
                   </td>
                   <td class="px-0">
@@ -80,7 +80,7 @@
                       class="text-gray-600 light:text-black fw-bold fs-6 truncate"
                       :class="locale === 'en' ? '' : 'text-end'"
                     >
-                      {{ format(row.birthday, "dd-MM-yyyy") }}
+                      {{ row.phone }}
                     </span>
                   </td>
 
@@ -90,7 +90,12 @@
                         `badge py-3 fs-7 truncate`,
                         locale === 'en' ? '' : 'text-end',
                       ]"
-                      >{{ row?.current_team }}</span
+                      >{{
+                        format(
+                          row.phone_verified_at ? row.phone_verified_at : null,
+                          "dd-MM-yyyy",
+                        ) || $t("noData")
+                      }}</span
                     >
                   </td>
                   <td class="p-0">
@@ -99,7 +104,7 @@
                         `badge py-3 fs-7 truncate`,
                         locale === 'en' ? '' : 'text-end',
                       ]"
-                      >{{ row?.position?.name || $t("noData") }}</span
+                      >{{ row?.fcm_token || $t("noData") }}</span
                     >
                   </td>
                   <td class="p-0">
@@ -109,7 +114,9 @@
                         locale === 'en' ? '' : 'text-end',
                       ]"
                     >
-                      {{ row?.position?.sport?.name || $t("noData") }}</span
+                      {{
+                        format(row?.created_at, "dd-MM-yyyy") || $t("noData")
+                      }}</span
                     >
                   </td>
 

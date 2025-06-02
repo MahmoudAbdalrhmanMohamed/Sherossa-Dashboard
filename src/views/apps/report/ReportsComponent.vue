@@ -15,7 +15,7 @@
           v-model="search"
           @input="debouncedSearch"
           class="form-control form-control-solid w-250px ps-15"
-          :placeholder="$t('searchReport')"
+          :placeholder="$t('search')"
         />
       </div>
 
@@ -62,33 +62,65 @@
         @page-change="fetching"
       >
         <!-- Username Column -->
-        <template v-slot:month="{ row: publisher }">{{
-          publisher.month
-        }}</template>
-        <template v-slot:expenses="{ row: publisher }">{{
-          publisher.expenses
-        }}</template>
-        <template v-slot:supplies="{ row: publisher }">{{
-          publisher.supplies
-        }}</template>
-        <template v-slot:sales_cash="{ row: publisher }">{{
-          publisher.sales_cash
-        }}</template>
-        <template v-slot:sales_credit="{ row: publisher }">{{
-          publisher.sales_credit
-        }}</template>
-        <template v-slot:credit_paid="{ row: publisher }">{{
-          publisher.credit_paid
-        }}</template>
-        <template v-slot:profit="{ row: publisher }">{{
-          publisher.profit
-        }}</template>
-        <template v-slot:orders_count="{ row: publisher }">{{
-          publisher.orders_count
-        }}</template>
-        <template v-slot:clients_count="{ row: publisher }">{{
-          publisher.clients_count
-        }}</template>
+        <template v-slot:first_name="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{ publisher.user.first_name }}</router-link
+          >
+        </template>
+        <template v-slot:last_name="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{ publisher.user.last_name }}</router-link
+          ></template
+        >
+        <template v-slot:phone="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{ publisher.user.phone }}</router-link
+          ></template
+        >
+        <template v-slot:fcm_token="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{ publisher.user.fcm_token || $t("noData") }}</router-link
+          ></template
+        >
+        <template v-slot:phone_verified_at="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{
+              format(publisher.user.phone_verified_at, "dd-MM-yyyy") ===
+              "01-01-1970"
+                ? $t("noData")
+                : format(publisher.user.phone_verified_at, "dd-MM-yyyy")
+            }}</router-link
+          ></template
+        >
+        <template v-slot:created_at="{ row: publisher }">
+          <router-link
+            :to="`/users/one/${publisher.user.id}`"
+            class="transition-all duration-300"
+          >
+            {{ format(publisher.user.created_at, "dd-MM-yyyy") }}</router-link
+          ></template
+        >
+        <template v-slot:type="{ row: publisher }">
+          {{ publisher.type }}
+        </template>
+        <template v-slot:comment="{ row: publisher }">
+          {{ publisher.type === "no" ? publisher.comment : $t("noData") }}
+        </template>
 
         <template v-slot:actions="{ row: publisher }">
           <a
@@ -137,6 +169,7 @@ import Swal from "sweetalert2";
 import Datatable from "@/components/kt-datatable/KTDataTableV2.vue";
 import Stars from "@/components/StarsWithoutText.vue";
 import { useRouter } from "vue-router";
+import { format } from "date-fns";
 
 const dataVal = ref();
 
@@ -156,7 +189,7 @@ const fetching = async (page = 1) => {
     load.value = true;
 
     const response = await fetch(
-      `${import.meta.env.VITE_APP_API_URL_NEW}/report-monthly?page=${page}`,
+      `${import.meta.env.VITE_APP_API_URL_NEW}/feedbacks?page=${page}`,
       {
         method: "GET",
         headers: {
@@ -176,7 +209,7 @@ const fetching = async (page = 1) => {
     }
 
     const data = await response.json();
-    tableData.value = [...data.data.data];
+    tableData.value = [...data.data.feedbacks];
     initPublishers.value = [...tableData.value];
     dataVal.value = data.data.meta.total;
 
@@ -199,57 +232,51 @@ watch(
 // Table header configuration
 const tableHeader = ref([
   {
-    columnName: "month",
-    columnLabel: "month",
+    columnName: "first_name",
+    columnLabel: "first_name",
     sortEnabled: true,
     columnWidth: 150,
   },
   {
-    columnName: "expenses",
-    columnLabel: "expenses",
+    columnName: "last_name",
+    columnLabel: "last_name",
     sortEnabled: true,
     columnWidth: 150,
   },
 
   {
-    columnName: "supplies",
-    columnLabel: "supplies",
+    columnName: "phone",
+    columnLabel: "phone",
     sortEnabled: true,
     columnWidth: 150,
   },
   {
-    columnName: "sales_cash",
-    columnLabel: "sales_cash",
+    columnName: "phone_verified_at",
+    columnLabel: "phone_verified_at",
     sortEnabled: true,
     columnWidth: 150,
   },
   {
-    columnName: "sales_credit",
-    columnLabel: "sales_credit",
-    sortEnabled: true,
-    columnWidth: 150,
-  },
-  {
-    columnName: "credit_paid",
-    columnLabel: "credit_paid",
+    columnName: "fcm_token",
+    columnLabel: "fcm_token",
     sortEnabled: true,
     columnWidth: 100,
   },
   {
-    columnName: "profit",
-    columnLabel: "profit",
+    columnName: "type",
+    columnLabel: "type",
     sortEnabled: true,
-    columnWidth: 150,
+    columnWidth: 100,
   },
   {
-    columnName: "orders_count",
-    columnLabel: "orders_count",
+    columnName: "comment",
+    columnLabel: "comment",
     sortEnabled: true,
-    columnWidth: 150,
+    columnWidth: 100,
   },
   {
-    columnName: "clients_count",
-    columnLabel: "clients_count",
+    columnName: "created_at",
+    columnLabel: "created_at",
     sortEnabled: true,
     columnWidth: 150,
   },
@@ -266,7 +293,7 @@ const tableHeader = ref([
 const deletePublisher = async (id) => {
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: "You are about to delete this report.",
+    text: "You are about to delete this feedbacks.",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete it!",
@@ -280,7 +307,7 @@ const deletePublisher = async (id) => {
   if (confirmResult.isConfirmed) {
     try {
       await useFetch(
-        `${import.meta.env.VITE_APP_API_URL_NEW}/report-monthly/${id}`,
+        `${import.meta.env.VITE_APP_API_URL_NEW}/feedbacks/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -298,16 +325,16 @@ const deletePublisher = async (id) => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The report has been deleted.",
+        text: "The feedbacks has been deleted.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
     } catch (error) {
-      console.error("Error deleting report:", error);
+      console.error("Error deleting feedbacks:", error);
       Swal.fire({
         title: "Error!",
-        text: "Failed to delete the report. Please try again.",
+        text: "Failed to delete the feedbacks. Please try again.",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },
@@ -322,7 +349,7 @@ const deleteSelectedPublishers = async () => {
 
   const confirmResult = await Swal.fire({
     title: "Are you sure?",
-    text: `You are about to delete ${selectedIds.value.length} reports.`,
+    text: `You are about to delete ${selectedIds.value.length} feedbacks.`,
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Yes, delete them!",
@@ -337,15 +364,12 @@ const deleteSelectedPublishers = async () => {
     try {
       await Promise.all(
         selectedIds.value.map((id) =>
-          useFetch(
-            `${import.meta.env.VITE_APP_API_URL_NEW}/report-monthly/${id}`,
-            {
-              method: "DELETE",
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-              },
+          useFetch(`${import.meta.env.VITE_APP_API_URL_NEW}/feedbacks/${id}`, {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("authToken")}`,
             },
-          ),
+          }),
         ),
       );
 
@@ -358,17 +382,17 @@ const deleteSelectedPublishers = async () => {
 
       Swal.fire({
         title: "Deleted!",
-        text: "The selected reports have been deleted.",
+        text: "The selected feedbacks have been deleted.",
         icon: "success",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-primary" },
       });
       selectedIds.value = [];
     } catch (error) {
-      console.error("Error deleting selected reports:", error);
+      console.error("Error deleting selected feedbacks:", error);
       Swal.fire({
         title: "Error!",
-        text: "Failed to delete some reports. Please try again.",
+        text: "Failed to delete some feedbacks. Please try again.",
         icon: "error",
         confirmButtonText: "OK",
         customClass: { confirmButton: "btn btn-danger" },
