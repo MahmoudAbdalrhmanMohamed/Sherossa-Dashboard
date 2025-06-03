@@ -69,10 +69,10 @@
                 <img
                   v-if="product.company?.image"
                   :src="product.company.image"
-                  class="w-8 h-8 rounded-full object-cover"
+                  class="w-24 h-24 rounded-full object-cover"
                   @error="handleImageError"
                 />
-                <span class="text-gray-600">{{
+                <span class="text-gray-600 text-xl">{{
                   product.company?.name || "N/A"
                 }}</span>
               </div>
@@ -89,10 +89,10 @@
                   <img
                     v-if="hairType.image"
                     :src="hairType.image"
-                    class="w-6 h-6 rounded-full object-cover"
+                    class="w-16 h-16 rounded-full object-cover"
                     @error="handleImageError"
                   />
-                  <span>{{ hairType.name[locale] }}</span>
+                  <span class="text-lg">{{ hairType.name[locale] }}</span>
                 </div>
                 <span
                   v-if="product.hair_types.length === 0"
