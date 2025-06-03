@@ -67,7 +67,10 @@ const initializeQuill = async () => {
     quillInstance.value.on("text-change", () => {
       let html = quillInstance.value.root.innerHTML;
       if (html === "<p><br></p>") return;
-      else emit("update:modelValue", html);
+      else {
+        emit("update:modelValue", html);
+        console.log(html);
+      }
     });
 
     // Initial content sync
