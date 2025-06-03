@@ -71,9 +71,25 @@
                     :key="productItem.id"
                     class="product-card"
                   >
-                    <h4 class="product-card-name">{{ productItem.name }}</h4>
+                    <div class="flex gap-4 items-center flex-wrap">
+                      <img
+                        v-if="productItem.image"
+                        :src="productItem.image"
+                        @error="
+                          productItem.image = '/media/clubs/default-club.png'
+                        "
+                        class="w-12 h-12"
+                        :alt="productItem.name"
+                      />
+                      <div v-else class="hair-type-placeholder">
+                        <span class="hair-type-initial">{{
+                          productItem.name.charAt(0).toUpperCase()
+                        }}</span>
+                      </div>
+                      <h4 class="product-card-name">{{ productItem.name }}</h4>
+                    </div>
 
-                    <div class="hair-types-section">
+                    <div class="hair-types-section mt-4">
                       <span class="hair-types-label"
                         >{{ $t("hair_types") }}:</span
                       >
@@ -379,7 +395,7 @@ fetchProduct();
 }
 
 .product-card {
-  background: #f8f9fa;
+  /* background: #f8f9fa; */
   border: 1px solid #e9ecef;
   border-radius: 12px;
   padding: 20px;
@@ -387,7 +403,7 @@ fetchProduct();
 }
 
 [data-bs-theme="dark"] .product-card {
-  background: #374151;
+  /* background: #374151; */
   border-color: #6b7280;
 }
 
