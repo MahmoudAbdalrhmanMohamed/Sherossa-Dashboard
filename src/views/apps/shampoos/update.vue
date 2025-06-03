@@ -148,7 +148,15 @@
                 :key="hairType.id"
                 :label="hairType.name[locale]"
                 :value="hairType.id"
-              />
+                ><div class="flex items-center gap-4">
+                  <img
+                    :src="hairType.image"
+                    class="w-12 h-12"
+                    :alt="hairType.name[locale]"
+                  />
+                  <p>{{ hairType.name[locale] }}</p>
+                </div></el-option
+              >
             </el-select>
           </el-form-item>
         </div>

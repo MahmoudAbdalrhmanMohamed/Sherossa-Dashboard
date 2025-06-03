@@ -21,7 +21,17 @@
           v-if="!selectedIds.length"
           class="d-flex justify-content-end"
           data-kt-customer-table-toolbar="base"
-        ></div>
+        >
+          <div>
+            <el-date-picker
+              v-model="date"
+              type="months"
+              placeholder="Pick one or more months"
+              :disabled-date="disabledAfterCurrentMonth"
+              value-format="YYYY-MM-DD"
+            />
+          </div>
+        </div>
         <div
           v-else
           class="d-flex justify-content-end align-items-center"
@@ -48,7 +58,7 @@
           {{ follower?.is_completed ? $t("yes") : $t("no") }}
         </template>
         <template v-slot:session_date="{ row: follower }">
-          {{ follower?.session_date ? $t("yes") : $t("no") }}
+          {{ follower?.session_date }}
         </template>
         <template v-slot:is_completed_shampoo="{ row: follower }">
           {{ follower?.is_completed_shampoo ? $t("yes") : $t("no") }}
@@ -65,7 +75,7 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import Datatable from "@/components/kt-datatable/KTDataTableV2.vue";
 import debounce from "lodash.debounce";
 import Swal from "sweetalert2";
@@ -116,6 +126,16 @@ const tableHeader = ref([
     columnWidth: 75,
   },
 ]);
+
+const date = ref();
+const disabledAfterCurrentMonth = (date) => {
+  const now = new Date();
+  return (
+    date.getFullYear() > now.getFullYear() ||
+    (date.getFullYear() === now.getFullYear() &&
+      date.getMonth() > now.getMonth())
+  );
+};
 
 // Format date
 const formatDate = (dateString) => {

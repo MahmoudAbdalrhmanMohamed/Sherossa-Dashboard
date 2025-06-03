@@ -65,7 +65,8 @@ const initializeQuill = async () => {
     });
 
     quillInstance.value.on("text-change", () => {
-      const html = quillInstance.value.root.innerHTML;
+      let html = quillInstance.value.root.innerHTML;
+      if (html === "<p><br></p>") html = "";
       emit("update:modelValue", html);
     });
 

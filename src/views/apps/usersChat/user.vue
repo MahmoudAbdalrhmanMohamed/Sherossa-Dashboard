@@ -187,7 +187,7 @@
 </template>
 
 <script setup>
-import Followers from "@/components/cards/FollowersUsers.vue";
+import Followers from "@/components/cards/FollowersUsersNew.vue";
 import { useI18n } from "vue-i18n";
 import { format } from "date-fns";
 
@@ -311,12 +311,7 @@ html[data-bs-theme="light"] .hair-type-card {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 html[data-bs-theme="dark"] .hair-type-card {
-  background: linear-gradient(
-    90deg,
-    rgba(42, 123, 155, 1) 34%,
-    rgba(87, 89, 199, 1) 72%,
-    rgba(83, 237, 219, 1) 99%
-  );
+  background: #2a3439;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);

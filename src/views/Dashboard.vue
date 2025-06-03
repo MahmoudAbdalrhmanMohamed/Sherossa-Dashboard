@@ -4,11 +4,66 @@
     <div class="flex gap-5 md:flex-row flex-col mb-8">
       <!--begin::Col-->
       <div class="w-full">
-        <MixedWidget14
+        <!-- <MixedWidget14
           :data="data"
           widget-classes="w-full h-full"
           widget-color="#CBD4F4"
-        />
+        /> -->
+        <div class="row g-5 g-xl-8">
+          <div class="col-xl-3">
+            <StatisticsWidget5
+              widget-classes="card-xl-stretch mb-xl-8"
+              icon-name="chart-simple"
+              color="priamry"
+              icon-color="primary"
+              :title="formatNumber(Number(data.usersCount))"
+              description="usersCount"
+            ></StatisticsWidget5>
+          </div>
+
+          <div class="col-xl-3">
+            <StatisticsWidget5
+              widget-classes="card-xl-stretch mb-xl-8"
+              icon-name="cheque"
+              color="dark"
+              icon-color="primary"
+              :title="formatNumber(Number(data.hairTypesCount))"
+              description="hairTypesCount"
+            ></StatisticsWidget5>
+          </div>
+
+          <div class="col-xl-3">
+            <StatisticsWidget5
+              widget-classes="card-xl-stretch mb-xl-8"
+              icon-name="briefcase"
+              color="warning"
+              icon-color="white"
+              :title="formatNumber(Number(data.productsCount))"
+              description="productsCount"
+            ></StatisticsWidget5>
+          </div>
+
+          <div class="col-xl-3">
+            <StatisticsWidget5
+              widget-classes="card-xl-stretch mb-xl-8"
+              icon-name="chart-pie-simple"
+              color="info"
+              icon-color="white"
+              :title="formatNumber(Number(data.moisturizerCount))"
+              description="moisturizerCount"
+            ></StatisticsWidget5>
+          </div>
+          <div class="col-xl-3">
+            <StatisticsWidget5
+              widget-classes="card-xl-stretch mb-xl-8"
+              icon-name="shop"
+              color="success"
+              icon-color="white"
+              :title="formatNumber(Number(data.tipsCount))"
+              description="tipsCount"
+            ></StatisticsWidget5>
+          </div>
+        </div>
       </div>
       <!-- <div class="w-full">
         <MixedWidget15
@@ -43,22 +98,6 @@
       widget-color="#CBF0F4"
       :height="300"
     />
-    <!-- <WidgetWorkshops
-      @date="(val) => console.log(val)"
-      :data="data.usersData"
-      title="usersData"
-      widget-classes="w-full my-8 h-full"
-      widget-color="#CAD0F4"
-      :height="300"
-    />
-    <WidgetWorkshops
-      @date="(val) => console.log(val)"
-      :data="data.clubsData"
-      title="clubsData"
-      widget-classes="w-full my-8 h-full"
-      widget-color="#CDD5A8"
-      :height="300"
-    /> -->
 
     <Widget1010
       v-if="data.usersLast.length"
@@ -90,6 +129,15 @@
 </template>
 
 <script setup>
+function formatNumber(num) {
+  if (num >= 1_000_000) {
+    return (num / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+  } else if (num >= 1_000) {
+    return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+  } else {
+    return num.toString();
+  }
+}
 import { ref, onMounted, onUnmounted, watch } from "vue";
 import LayoutService from "@/core/services/LayoutService";
 import MixedWidget12 from "@/components/widgets/mixed/Widget12.vue";
@@ -105,6 +153,7 @@ import WidgetMoney from "@/components/dashboard-default-widgets/WidgetMoney.vue"
 import WidgetMoneyV2 from "@/components/dashboard-default-widgets/WidgetMoneyV2.vue";
 import WidgetWorkshops from "@/components/dashboard-default-widgets/WidgetWorkshops.vue";
 import WidgetMoneyComics from "@/components/dashboard-default-widgets/WidgetMoneyComics.vue";
+import StatisticsWidget5 from "@/components/widgets/statsistics/Widget5.vue";
 
 import { LS_CONFIG_NAME_KEY } from "@/stores/config";
 import { useRouter } from "vue-router";

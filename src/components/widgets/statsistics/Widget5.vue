@@ -13,7 +13,7 @@
       </div>
 
       <div :class="`text-inverse-${color}`" class="fw-semibold fs-7">
-        {{ description }}
+        {{ $t(`${description}`) }}
       </div>
     </div>
     <!--end::Body-->
