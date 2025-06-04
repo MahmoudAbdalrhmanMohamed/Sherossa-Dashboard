@@ -2,6 +2,7 @@ import { createI18n } from "vue-i18n";
 
 const messages = {
   en: {
+    invalidImageError: "invalid Image size max size (2mb) or empty",
     shortDescription: "Short Description",
     verifiedUsers: "Verified Users",
     totalUsers: "Total Users",
@@ -820,6 +821,7 @@ const messages = {
   },
 
   ar: {
+    invalidImageError: "حجم الصوره يجب الا يزيد 2 ميجا والا تكون فارغة",
     shortDescription: "وصف قصير",
     verifiedUsers: "المستخدمون المُوثقون",
     totalUsers: "إجمالي المستخدمين",

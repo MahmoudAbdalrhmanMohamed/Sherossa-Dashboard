@@ -247,9 +247,17 @@
               :auto-upload="false"
               list-type="picture-card"
               accept="image/*"
-              @change="handlePreview"
+              :on-change="handleImageChange"
+              :on-preview="handlePreview"
+              :on-remove="handleRemove"
             >
               <el-button type="primary">{{ $t("upload") }}</el-button>
+
+              <template v-if="errorVal" #tip>
+                <div class="el-upload__tip text-red-500">
+                  {{ $t("invalidImageError") }}
+                </div>
+              </template>
               <template #file="{ file }">
                 <div class="el-upload-list__item-thumbnail">
                   <img :src="file.url" class="el-upload-list__item-thumbnail" />
@@ -348,11 +356,13 @@ const hairTypesSearchQueries = ref([""]);
 const rules = ref({
   name_en: [
     { required: true, message: "English name is required", trigger: "blur" },
-    { min: 3, message: "Minimum 3 characters", trigger: "blur" },
+    { min: 4, message: "Minimum 3 characters", trigger: "blur" },
+    { max: 255, message: "max 255 characters", trigger: "blur" },
   ],
   name_ar: [
     { required: true, message: "Arabic name is required", trigger: "blur" },
-    { min: 3, message: "Minimum 3 characters", trigger: "blur" },
+    { min: 4, message: "Minimum 3 characters", trigger: "blur" },
+    { max: 255, message: "max 255 characters", trigger: "blur" },
   ],
   description_en: [
     {
@@ -361,6 +371,7 @@ const rules = ref({
       trigger: "blur",
     },
     { min: 10, message: "Minimum 10 characters", trigger: "blur" },
+    { max: 255, message: "max 255 characters", trigger: "blur" },
   ],
   description_ar: [
     {
@@ -369,6 +380,7 @@ const rules = ref({
       trigger: "blur",
     },
     { min: 10, message: "Minimum 10 characters", trigger: "blur" },
+    { max: 255, message: "max 255 characters", trigger: "blur" },
   ],
   company_id: [
     { required: true, message: "Company is required", trigger: "change" },
@@ -593,6 +605,17 @@ const fetchMoreHairTypes = async (index = 0) => {
       );
     }
   }
+};
+
+const errorVal = ref(false);
+
+const handleImageChange = (file) => {
+  if (file.size / 1024 / 1024 > 2) {
+    errorVal.value = true;
+    return false;
+  }
+  errorVal.value = false;
+  return true;
 };
 
 const handlePreview = (file) => {

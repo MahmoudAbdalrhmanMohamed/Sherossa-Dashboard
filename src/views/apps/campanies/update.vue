@@ -78,8 +78,16 @@
               :limit="1"
               :auto-upload="false"
               list-type="picture-card"
+              :on-change="handleImageChange"
+              :on-preview="handlePreview"
+              :on-remove="handleRemove"
             >
               <el-button type="primary">{{ $t("upload") }}</el-button>
+              <template v-if="errorVal" #tip>
+                <div class="el-upload__tip text-red-500">
+                  {{ $t("invalidImageError") }}
+                </div>
+              </template>
             </el-upload>
           </el-form-item>
         </div>
@@ -141,7 +149,15 @@ const rules = ref({
   image_file: [
     { required: true, message: "image_file is required", trigger: "change" },
   ],
-  name: [{ required: true, message: "name is required", trigger: "change" }],
+  name: [
+    {
+      required: true,
+      message: "name is required and from 4 characters to 255 characters",
+      trigger: "change",
+      min: 4,
+      max: 255,
+    },
+  ],
 });
 
 const resetForm = () => {
@@ -241,4 +257,24 @@ const fetchShampooData = async () => {
 
 // Fetch shampoo data when component mounts
 fetchShampooData();
+
+const errorVal = ref(false);
+
+const handleImageChange = (file) => {
+  if (file.size / 1024 / 1024 > 2) {
+    errorVal.value = true;
+    return false;
+  }
+  errorVal.value = false;
+  return true;
+};
+
+const handleRemove = () => {
+  errorVal.value = false;
+};
+
+const handlePreview = (uploadFile) => {
+  dialogImageUrl.value = uploadFile.url;
+  dialogVisible.value = true;
+};
 </script>

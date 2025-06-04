@@ -78,8 +78,16 @@
               :limit="1"
               :auto-upload="false"
               list-type="picture-card"
+              :on-change="handleImageChange"
+              :on-preview="handlePreview"
+              :on-remove="handleRemove"
             >
               <el-button type="primary">{{ $t("upload") }}</el-button>
+              <template v-if="errorVal" #tip>
+                <div class="el-upload__tip text-red-500">
+                  {{ $t("invalidImageError") }}
+                </div>
+              </template>
             </el-upload>
           </el-form-item>
         </div>
@@ -140,8 +148,9 @@ const rules = ref({
       code,
       {
         required: true,
-        message: `${code} Name is required`,
+        message: `${code} Name is required and from 4 characters to 255 characters`,
         min: 4,
+        max: 255,
         trigger: "blur",
       },
     ]),
@@ -151,8 +160,9 @@ const rules = ref({
       code,
       {
         required: true,
-        message: `${code} description is required`,
+        message: `${code} description is required and from 4 characters to 255 characters`,
         min: 4,
+        max: 255,
         trigger: "blur",
       },
     ]),
@@ -162,8 +172,9 @@ const rules = ref({
       code,
       {
         required: true,
-        message: `${code} short description is required`,
+        message: `${code} short description is required and from 4 characters to 255 characters`,
         min: 4,
+        max: 255,
         trigger: "blur",
       },
     ]),
@@ -253,14 +264,19 @@ const onSubmit = () => {
     }
   });
 };
+const errorVal = ref(false);
 
-const handleLogoChange = (file) => {
-  console.log("File uploaded:", file.name);
+const handleImageChange = (file) => {
+  if (file.size / 1024 / 1024 > 2) {
+    errorVal.value = true;
+    return false;
+  }
+  errorVal.value = false;
   return true;
 };
 
-const handleRemove = (file) => {
-  console.log("File removed:", file.name);
+const handleRemove = () => {
+  errorVal.value = false;
 };
 
 const handlePreview = (uploadFile) => {
