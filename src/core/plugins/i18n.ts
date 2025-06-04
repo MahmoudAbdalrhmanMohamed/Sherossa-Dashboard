@@ -2,6 +2,7 @@ import { createI18n } from "vue-i18n";
 
 const messages = {
   en: {
+    shortDescription: "Short Description",
     verifiedUsers: "Verified Users",
     totalUsers: "Total Users",
     avgCompletion: "Average Completion",
@@ -819,6 +820,7 @@ const messages = {
   },
 
   ar: {
+    shortDescription: "وصف قصير",
     verifiedUsers: "المستخدمون المُوثقون",
     totalUsers: "إجمالي المستخدمين",
     avgCompletion: "متوسط الإكمال",

@@ -313,14 +313,14 @@
                   {{ $t("viewRoutines") }}
                 </router-link>
               </div> -->
-              <div class="menu-item px-3">
+              <!-- <div class="menu-item px-3">
                 <a
                   @click.prevent="editUser(user)"
                   class="menu-link px-3 w-full"
                 >
                   {{ $t("edit") }}
                 </a>
-              </div>
+              </div> -->
               <div class="menu-item px-3">
                 <a
                   @click.prevent="deleteUser(user.id)"

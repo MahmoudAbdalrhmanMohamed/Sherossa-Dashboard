@@ -24,7 +24,7 @@
               href="#"
               class="fs-3 text-gray-800 block text-wrap break-all text-hover-primary fw-bold mb-1"
             >
-              {{ dataToShow.name[locale] }}
+              {{ dataToShow.title[locale] }}
             </a>
           </div>
           <!--end::Summary-->

@@ -229,9 +229,17 @@ const onSubmit = () => {
         });
         resetForm();
         router.push({ name: "apps-tips-all" });
-      } else {
-        data.errors?.forEach((err) => {
-          throw new Error(err || "Failed to update tip.");
+      } else if (data?.errors) {
+        // Flatten and join all error messages
+        const errorMessages = Object.entries(data.errors)
+          .map(([field, messages]) => messages.join("\n"))
+          .join("\n");
+
+        Swal.fire({
+          title: "Validation Error",
+          text: errorMessages,
+          icon: "error",
+          confirmButtonText: "OK",
         });
       }
     } catch (error) {
