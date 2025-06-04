@@ -195,7 +195,7 @@ const resetForm = () => {
 
 const onSubmit = () => {
   formRef.value.validate(async (valid) => {
-    if (!valid) return;
+    if (!valid || errorVal.value) return;
 
     loading.value = true;
 
@@ -267,11 +267,38 @@ const onSubmit = () => {
 const errorVal = ref(false);
 
 const handleImageChange = (file) => {
+  // File size check
   if (file.size / 1024 / 1024 > 2) {
     errorVal.value = true;
     return false;
   }
-  errorVal.value = false;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const width = img.naturalWidth;
+      const height = img.naturalHeight;
+      const aspectRatio = width / (height * 2);
+
+      console.log("Image dimensions:", { width, height, aspectRatio });
+
+      // Check if aspect ratio is approximately 1.2 (with small tolerance)
+      if (Math.abs(aspectRatio - 1) < 0.01) {
+        // 0.01 is tolerance for floating point comparison
+        errorVal.value = false;
+      } else {
+        Swal.fire({
+          text: "image must be 2:1 Aspect Ratio",
+          icon: "error",
+          confirmButtonText: "OK",
+        });
+        errorVal.value = true;
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file.raw);
   return true;
 };
 
