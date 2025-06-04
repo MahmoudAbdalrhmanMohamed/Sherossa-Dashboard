@@ -131,7 +131,7 @@
                     {{ stats.activeUsers }}
                   </div>
                   <div class="text-gray-600 fs-7">
-                    {{ $t("activeUsers") }}
+                    {{ $t("verifiedUsers") }}
                   </div>
                 </div>
               </div>
@@ -223,19 +223,24 @@
           </template>
 
           <!-- Status Column -->
-          <template v-slot:status="{ row: user }">
+          <template v-slot:phone_verified_at="{ row: user }">
             <span
               class="badge"
               :class="
-                user.is_active ? 'badge-light-success' : 'badge-light-danger'
+                user.phone_verified_at
+                  ? 'badge-light-success'
+                  : 'badge-light-danger'
               "
             >
-              {{ user.is_active ? $t("active") : $t("inactive") }}
+              {{ user.phone_verified_at ? $t("active") : $t("inactive") }}
             </span>
+          </template>
+          <template v-slot:phone="{ row: user }">
+            {{ user.phone }}
           </template>
 
           <!-- Routine Stats Column -->
-          <template v-slot:routine_stats="{ row: user }">
+          <!-- <template v-slot:routine_stats="{ row: user }">
             <div class="d-flex flex-column">
               <div class="d-flex align-items-center mb-1">
                 <span class="text-gray-600 fs-7 me-2"
@@ -252,16 +257,27 @@
                 }}</span>
               </div>
             </div>
-          </template>
+          </template> -->
 
           <!-- Last Activity Column -->
-          <template v-slot:last_activity="{ row: user }">
+          <template v-slot:updated_at="{ row: user }">
             <div class="d-flex flex-column">
               <span class="text-gray-800 fw-bold">{{
-                formatDate(user.last_activity)
+                formatDate(user.updated_at)
               }}</span>
               <span class="text-gray-600 fs-7">{{
-                formatTime(user.last_activity)
+                formatTime(user.updated_at)
+              }}</span>
+            </div>
+          </template>
+
+          <template v-slot:created_at="{ row: user }">
+            <div class="d-flex flex-column">
+              <span class="text-gray-800 fw-bold">{{
+                formatDate(user.created_at)
+              }}</span>
+              <span class="text-gray-600 fs-7">{{
+                formatTime(user.created_at)
               }}</span>
             </div>
           </template>
@@ -286,17 +302,17 @@
                   class="menu-link px-3 w-full"
                   :to="`/users/one/${user.id}`"
                 >
-                  {{ $t("viewDetails") }}
+                  {{ $t("show") }}
                 </router-link>
               </div>
-              <div class="menu-item px-3">
+              <!-- <div class="menu-item px-3">
                 <router-link
                   class="menu-link px-3 w-full"
                   :to="`/users/routines/${user.id}`"
                 >
                   {{ $t("viewRoutines") }}
                 </router-link>
-              </div>
+              </div> -->
               <div class="menu-item px-3">
                 <a
                   @click.prevent="editUser(user)"
@@ -428,26 +444,26 @@ const enhancedTableHeader = ref([
     columnWidth: 150,
   },
   {
-    columnName: "status",
-    columnLabel: "status",
+    columnName: "phone_verified_at",
+    columnLabel: "phone_verified_at",
     sortEnabled: true,
     columnWidth: 120,
   },
+  // {
+  //   columnName: "routine_stats",
+  //   columnLabel: "routine_stats",
+  //   sortEnabled: true,
+  //   columnWidth: 150,
+  // },
   {
-    columnName: "routine_stats",
-    columnLabel: "routineStats",
-    sortEnabled: true,
-    columnWidth: 150,
-  },
-  {
-    columnName: "last_activity",
-    columnLabel: "lastActivity",
+    columnName: "updated_at",
+    columnLabel: "updated_at",
     sortEnabled: true,
     columnWidth: 150,
   },
   {
     columnName: "created_at",
-    columnLabel: "createdAt",
+    columnLabel: "created_at",
     sortEnabled: true,
     columnWidth: 150,
   },
@@ -573,7 +589,7 @@ const getCalendarDayClass = (day) => {
 const calculateStats = () => {
   stats.value.totalUsers = tableData.value.length;
   stats.value.activeUsers = tableData.value.filter(
-    (user) => user.is_active,
+    (user) => user.phone_verified_at,
   ).length;
 
   // Calculate average completion rate and streak
