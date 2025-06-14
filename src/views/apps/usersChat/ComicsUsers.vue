@@ -30,6 +30,7 @@
               end-placeholder="End date"
               value-format="YYYY-MM-DD"
               @change="onDateRangeChange"
+              :disabled-date="disabledAfterToday"
               class="me-3"
             />
           </div>
@@ -80,14 +81,14 @@
             >
               <i class="fas fa-table"></i> {{ $t("table") }}
             </button>
-            <button
+            <!-- <button
               type="button"
               class="btn btn-sm"
               :class="viewMode === 'calendar' ? 'btn-primary' : 'btn-light'"
               @click="viewMode = 'calendar'"
             >
               <i class="fas fa-calendar"></i> {{ $t("calendar") }}
-            </button>
+            </button>-->
           </div>
         </div>
       </div>
@@ -420,6 +421,15 @@ const activeFilter = ref("");
 const viewMode = ref("table");
 const selectedUserForCalendar = ref("");
 const userActivities = ref([]);
+
+const disabledAfterToday = (date) => {
+  const now = new Date();
+  // Zero out the time part to ensure accurate day-level comparison
+  now.setHours(0, 0, 0, 0);
+  date.setHours(0, 0, 0, 0);
+
+  return date >= now;
+};
 
 // Statistics
 const stats = ref({

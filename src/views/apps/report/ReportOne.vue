@@ -299,40 +299,18 @@ const handleArchive = () => {
 
 // Initialize
 onMounted(() => {
-  document.documentElement.setAttribute("data-bs-theme", currentTheme.value);
   fetchData();
 });
 </script>
 
 <style scoped>
-/* CSS Variables for theming */
-:root {
-  --primary-color: #2196f3;
-  --success-color: #4caf50;
-  --danger-color: #f44336;
-  --warning-color: #ff9800;
-  --info-color: #00bcd4;
-  --light-bg: #ffffff;
-  --dark-bg: #1a1a1a;
-  --light-surface: #f8f9fa;
-  --dark-surface: #2d2d2d;
-  --light-text: #212529;
-  --dark-text: #ffffff;
-  --light-text-muted: #6c757d;
-  --dark-text-muted: #adb5bd;
-  --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-dark: 0 4px 6px rgba(255, 255, 255, 0.1);
-  --border-radius: 16px;
-  --transition: all 0.3s ease;
-}
-
 /* Theme-specific styles */
-.feedback-container[data-bs-theme="light"] {
+html[data-bs-theme="light"] .feedback-container {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: var(--light-text);
 }
 
-.feedback-container[data-bs-theme="dark"] {
+html[data-bs-theme="dark"] .feedback-container {
   background: linear-gradient(135deg, #232526 0%, #414345 100%);
   color: var(--dark-text);
 }
@@ -341,11 +319,6 @@ onMounted(() => {
   min-height: 100vh;
   padding: 2rem;
   position: relative;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
 }
 
 /* Theme Toggle */

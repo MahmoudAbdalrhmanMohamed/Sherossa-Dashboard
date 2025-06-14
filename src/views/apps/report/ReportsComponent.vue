@@ -86,7 +86,7 @@
             {{ publisher.user.phone }}</router-link
           ></template
         >
-        <template v-slot:fcm_token="{ row: publisher }">
+        <!-- <template v-slot:fcm_token="{ row: publisher }">
           <router-link
             :to="`/users/one/${publisher.user.id}`"
             class="transition-all duration-300"
@@ -106,7 +106,7 @@
                 : format(publisher.user.phone_verified_at, "dd-MM-yyyy")
             }}</router-link
           ></template
-        >
+        > -->
         <template v-slot:created_at="{ row: publisher }">
           <router-link
             :to="`/users/one/${publisher.user.id}`"
@@ -250,18 +250,18 @@ const tableHeader = ref([
     sortEnabled: true,
     columnWidth: 150,
   },
-  {
-    columnName: "phone_verified_at",
-    columnLabel: "phone_verified_at",
-    sortEnabled: true,
-    columnWidth: 150,
-  },
-  {
-    columnName: "fcm_token",
-    columnLabel: "fcm_token",
-    sortEnabled: true,
-    columnWidth: 100,
-  },
+  // {
+  //   columnName: "phone_verified_at",
+  //   columnLabel: "phone_verified_at",
+  //   sortEnabled: true,
+  //   columnWidth: 150,
+  // },
+  // {
+  //   columnName: "fcm_token",
+  //   columnLabel: "fcm_token",
+  //   sortEnabled: true,
+  //   columnWidth: 100,
+  // },
   {
     columnName: "type",
     columnLabel: "type",
