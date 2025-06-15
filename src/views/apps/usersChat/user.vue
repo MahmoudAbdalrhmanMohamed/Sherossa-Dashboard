@@ -28,7 +28,7 @@
             <!--begin::Joined date-->
             <div class="text-sm text-gray-500 mt-1 flex items-center">
               <KTIcon icon-name="calendar" icon-class="fs-5 me-2" />
-              Joined {{ format(dataToShow.joined_at, "dd-mm-yyyy") }}
+              Joined {{ format(dataToShow.joined_at, "dd-MM-yyyy") }}
             </div>
             <!--end::Joined date-->
           </div>
